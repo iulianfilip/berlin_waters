@@ -1,14 +1,8 @@
-schema_version: 1
-source: Extrinsics.txt
+# Boat origin: Xsens IMU at the center of the P-PNT sensor housing.
+# Boat axes: x forward, y left, z up.
+# Positions and translations: meters. Quaternions: [x, y, z, w].
+# Transform convention: p_target = R_target_source * p_source + t_target_source.
 reference_frame: boat
-reference_origin: Xsens IMU at the center of the P-PNT sensor housing
-reference_axes:
-  x: forward
-  y: left
-  z: up
-translation_units: meters
-quaternion_order: [x, y, z, w]
-transform_equation: p_target = R_target_source * p_source + t_target_source
 
 # Sensor origins expressed in the boat frame. These entries specify positions only.
 mounting_positions:
@@ -29,7 +23,7 @@ gnss_antenna_lever_arms:
   javad_front_right: [0.1549, -0.5536, 0.0440]
   javad_back_right: [-1.0926, -0.5536, 0.0980]
 
-# Nominal LiDAR <-> ZED left optical transforms, including the supplied inverses.
+# Nominal LiDAR <-> ZED left optical transforms.
 # translation_m is the source origin expressed in the target frame.
 transforms:
   velodyne_to_camera:
@@ -63,7 +57,7 @@ transforms:
     translation_m: [-0.0178, 0.0600, 0.1006]
     quaternion_xyzw: [-0.5000, 0.5000, -0.5000, 0.5000]
 
-  # This target is the camera housing frame, NOT the optical frame above.
+  # ZED IMU -> left camera housing frame (distinct from the optical frame).
   zed_imu_to_left_camera:
     source_frame: zed_imu_link
     target_frame: zed_left_camera_frame

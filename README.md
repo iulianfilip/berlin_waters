@@ -47,7 +47,12 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 ## Intrinsic and Extrinsic Parameters
 
-Sensor extrinsics and rectified stereo camera intrinsics are shared across all scenes and provided in the [`config/`](config/) directory.
+Calibration parameters are shared across all scenes:
+
+- [Sensor extrinsics and GNSS antenna offsets](config/extrinsics.yaml)
+- [Rectified stereo camera intrinsics](config/camera_intrinsics.yaml)
+
+See the [calibration guide](config/README.md) for coordinate frames and usage.
 
 ## Scene Overview
 

@@ -1,13 +1,6 @@
-schema_version: 1
-source: Intrinsics.txt
-camera_model: ZED2i
-image_type: rectified
-matrix_layout: rows
-optical_axes:
-  x: right
-  y: down
-  z: forward
-
+# ZED 2i rectified stereo camera calibration at 1920 x 1080 pixels.
+# Optical axes: x right, y down, z forward.
+# Matrices are stored row by row; focal lengths and principal point are in pixels.
 cameras:
   left:
     frame_id: zed_left_camera_optical_frame
