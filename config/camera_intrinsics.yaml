@@ -1,0 +1,64 @@
+schema_version: 1
+source: Intrinsics.txt
+camera_model: ZED2i
+image_type: rectified
+matrix_layout: rows
+optical_axes:
+  x: right
+  y: down
+  z: forward
+
+cameras:
+  left:
+    frame_id: zed_left_camera_optical_frame
+    width: 1920
+    height: 1080
+    distortion_model: rational_polynomial
+    K:
+      - [1053.177978515625, 0.0, 969.393798828125]
+      - [0.0, 1053.177978515625, 587.2584228515625]
+      - [0.0, 0.0, 1.0]
+    D: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    R:
+      - [1.0, 0.0, 0.0]
+      - [0.0, 1.0, 0.0]
+      - [0.0, 0.0, 1.0]
+    P:
+      - [1053.177978515625, 0.0, 969.393798828125, 0.0]
+      - [0.0, 1053.177978515625, 587.2584228515625, 0.0]
+      - [0.0, 0.0, 1.0, 0.0]
+    binning_x: 0
+    binning_y: 0
+    roi:
+      x_offset: 0
+      y_offset: 0
+      height: 0
+      width: 0
+      do_rectify: false
+
+  right:
+    frame_id: zed_right_camera_optical_frame
+    width: 1920
+    height: 1080
+    distortion_model: rational_polynomial
+    K:
+      - [1053.177978515625, 0.0, 969.393798828125]
+      - [0.0, 1053.177978515625, 587.2584228515625]
+      - [0.0, 0.0, 1.0]
+    D: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    R:
+      - [1.0, 0.0, 0.0]
+      - [0.0, 1.0, 0.0]
+      - [0.0, 0.0, 1.0]
+    P:
+      - [1053.177978515625, 0.0, 969.393798828125, -126.23787689208984]
+      - [0.0, 1053.177978515625, 587.2584228515625, 0.0]
+      - [0.0, 0.0, 1.0, 0.0]
+    binning_x: 0
+    binning_y: 0
+    roi:
+      x_offset: 0
+      y_offset: 0
+      height: 0
+      width: 0
+      do_rectify: false
