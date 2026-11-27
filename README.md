@@ -16,7 +16,7 @@
 
 ## Publication and Citation
 
-$\color{red}{\textsf{Citation information will be provided soon.}}$
+$\color{#FF0000}{\textsf{Citation information will be provided soon.}}$
 
 ## Contact
 
