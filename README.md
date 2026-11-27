@@ -56,7 +56,7 @@ See the [calibration guide](config/README.md) for coordinate frames and usage.
 
 ## Scene Overview
 
-> <p style="color:red;">Access the dataset here. Link will be available soon.</p>
+$\color{#FF0000}{\textsf{Access the dataset here. Link will be available soon.}}$
 
 The following table summarizes date of collection, file size, the duration and traveled distance. File sizes are reported in decimal GB.
 <!--
