@@ -140,9 +140,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers a port area with a bridge passing and a clear loop-closure opportunity. Ouster LiDAR data is unavailable.
 
-[Trajectory plot (PDF)](figures/berlin_00_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_00_path.png"
+       alt="berlin_00 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_00_gif.gif"
        alt="berlin_00 gif"
        width="48%" />
@@ -154,9 +156,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers a port area with a loop-closure opportunity. Ouster LiDAR data is unavailable.
 
-[Trajectory plot (PDF)](figures/berlin_01_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_01_path.png"
+       alt="berlin_01 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_01_gif.gif"
        alt="berlin_01 gif"
        width="48%" />
@@ -168,9 +172,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers port and vegetation-dominated areas with a loop-closure opportunity, bridge passings, and vessel encounters. Ouster LiDAR data is unavailable.
 
-[Trajectory plot (PDF)](figures/berlin_02_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_02_path.png"
+       alt="berlin_02 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_02_gif.gif"
        alt="berlin_02 gif"
        width="48%" />
@@ -182,9 +188,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers a forward and backward vegetation-dominated canal trajectory.
 
-[Trajectory plot (PDF)](figures/berlin_03_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_03_path.png"
+       alt="berlin_03 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_03_gif.gif"
        alt="berlin_03 gif"
        width="48%" />
@@ -196,9 +204,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers an urban area with bridge passings and vessel encounters.
 
-[Trajectory plot (PDF)](figures/berlin_04_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_04_path.png"
+       alt="berlin_04 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_04_gif.gif"
        alt="berlin_04 gif"
        width="48%" />
@@ -210,9 +220,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers entry into and exit from a water lock, including a vessel encounter.
 
-[Trajectory plot (PDF)](figures/berlin_05_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_05_path.png"
+       alt="berlin_05 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_05_gif.gif"
        alt="berlin_05 gif"
        width="48%" />
@@ -224,9 +236,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene covers entry into and exit from a water lock.
 
-[Trajectory plot (PDF)](figures/berlin_06_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_06_path.png"
+       alt="berlin_06 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_06_gif.gif"
        alt="berlin_06 gif"
        width="48%" />
@@ -238,9 +252,11 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 **Note:** This scene follows a large circuit through canals and river sections.
 
-[Trajectory plot (PDF)](figures/berlin_07_path.pdf)
-
 <p align="center">
+  <img src="figures/berlin_07_path.png"
+       alt="berlin_07 trajectory"
+       width="48%" />
+  &nbsp;
   <img src="figures/berlin_07_gif.gif"
        alt="berlin_07 gif"
        width="48%" />
