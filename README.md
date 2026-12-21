@@ -44,10 +44,6 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 ![Sensor setup, additional view](figures/AuroraSetup_2.png)
 
-## Sensor Calibration
-
-All scenes share the same [sensor extrinsics](config/extrinsics.yaml) and [stereo camera intrinsics](config/camera_intrinsics.yaml). GT tracks the body frame, defined by the Xsens IMU. To convert GT to another sensor frame, see the [GT conversion guide](tools/ground_truth/README.md).
-
 ## Scene Overview
 
 $\color{#FF0000}{\textsf{Access the dataset here. Link will be available soon.}}$
@@ -109,6 +105,10 @@ extraction, Rerun, or GT conversion. **Compressed MCAP bags can be used directly
 
 See the [tools overview](tools/README.md) for commands. The RViz and Foxglove
 guides include the additional ROS 2 requirements.
+
+## Sensor Calibration
+
+All scenes share the same [sensor extrinsics](config/extrinsics.yaml) and [stereo camera intrinsics](config/camera_intrinsics.yaml). GT tracks the body frame, defined by the Xsens IMU. To convert GT to another sensor frame, see the [GT conversion guide](tools/ground_truth/README.md).
 
 ## Scene Details
 
