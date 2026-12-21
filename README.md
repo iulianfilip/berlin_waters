@@ -29,6 +29,8 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
   - ROS 2 topic: `/VLP32/velodyne_points`
 - **LiDAR 2** (Livox Avia, 10 Hz, HFOV 70.4°, VFOV 77.2°)
   - ROS 2 topic: `/livox/lidar`
+- **LiDAR 3** (Ouster OS0-128, 10 Hz, HFOV 360°, VFOV 90°; data not included by default, available on request)
+  - ROS 2 topic: `/ouster/points`
 - **Stereo camera × 1** (StereoLabs ZED 2i, 1920×1080, 10 Hz, with IMU recorded at 400 Hz)
   - ROS 2 topics: `/zed/zed_node/left/image_rect_color/compressed`, `/zed/zed_node/right/image_rect_color/compressed`, `/zed/zed_node/imu/data`
 - **IMU × 1** (xsens MTi-680G, 400 Hz, and 1 u-blox GNSS antenna connected to the xsens IMU (4 Hz))
