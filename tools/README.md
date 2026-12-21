@@ -1,14 +1,23 @@
 # Berlin Waters tools
 
-Run from the repository root. First install the tools once:
+## Installation
+
+Follow the [installation instructions](../README.md#installation) or, from
+the repository root, run once:
 
 ```bash
 python3 tools/setup.py
 ```
 
-This creates `.venv`, installs the Python dependencies and Cloudini decoder,
-and needs an internet connection. Extraction, Rerun, and GT conversion do not
-require ROS 2.
+Requires Python 3.10 or newer and an internet connection. Setup creates
+`.venv` and installs all dependencies for **extraction, Rerun visualization,
+and GT conversion**, including Cloudini. No further installation or bag
+conversion is needed for these tools. Run commands with `.venv/bin/python`.
+
+RViz and Foxglove require a separate ROS 2 installation; their guides list
+the required packages and bag preparation.
+
+## Available tools
 
 | Task | Guide |
 | --- | --- |

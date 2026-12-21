@@ -84,13 +84,9 @@ The following table summarizes date of collection, file size, the duration and t
 
 ## Tools
 
-- **Extract data:** export images, LiDAR scans, IMU, and GNSS directly from compressed MCAP bags with the [extractor](tools/extraction/README.md).
-- **Visualize:** use [Rerun](tools/visualization/rerun/README.md) without ROS 2, or the supplied [RViz](tools/visualization/ros2/README.md) and [Foxglove](tools/visualization/foxglove/README.md) layouts.
-- **Convert GT:** generate a trajectory for [any calibrated sensor frame](tools/ground_truth/README.md).
-
 ### Installation
 
-Requires **Python 3.10 or newer**. On Ubuntu:
+Requires **Python 3.10 or newer** and an internet connection. On Ubuntu:
 
 ```bash
 sudo apt install git python3-venv
@@ -99,12 +95,15 @@ cd berlin_waters
 python3 tools/setup.py
 ```
 
-Setup installs the Python dependencies and Cloudini decoder automatically.
-Run scripts with `.venv/bin/python`; no ROS 2 installation is needed for
-extraction, Rerun, or GT conversion. **Compressed MCAP bags can be used directly.**
+Setup creates `.venv` and installs all dependencies for **extraction, Rerun visualization, and GT conversion**, including the Cloudini decoder. No further installation or bag conversion is needed for these tools. Run commands with `.venv/bin/python`.
 
-See the [tools overview](tools/README.md) for commands. The RViz and Foxglove
-guides include the additional ROS 2 requirements.
+### Available Tools
+
+- **Extract data:** export images, LiDAR scans, IMU, and GNSS directly from compressed MCAP bags with the [extractor](tools/extraction/README.md).
+- **Visualize:** use [Rerun](tools/visualization/rerun/README.md) without ROS 2, or the supplied [RViz](tools/visualization/ros2/README.md) and [Foxglove](tools/visualization/foxglove/README.md) layouts.
+- **Convert GT:** generate a trajectory for [any calibrated sensor frame](tools/ground_truth/README.md).
+
+See the [tools overview](tools/README.md) for commands. RViz and Foxglove require a separate ROS 2 installation; their guides list the required packages and bag preparation.
 
 ## Sensor Calibration
 
