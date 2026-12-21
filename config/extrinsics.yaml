@@ -130,7 +130,7 @@ frame_ids:
   zed_imu: zed_imu_link
 
 # Antenna positions in the body frame [x, y, z], in meters.
-# Antenna outputs retain body axes: these positions do not define antenna rotations.
+# Antenna outputs retain body axes.
 gnss_antenna_lever_arms:
   ublox_1_front_left: [0.2064, 0.2948, 0.059]
   ublox_2_front_right: [0.2064, -0.2948, 0.059]
