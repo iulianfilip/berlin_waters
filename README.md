@@ -246,7 +246,7 @@ This scene covers entry into and exit from a water lock.
 
 #### `berlin_07`
 
-This scene follows a large circuit through canals and river sections.
+This scene follows a 5.75 km circuit through a port, urban canals, and waterways bordered by vegetation, with multiple bridge passages and scene revisiting near the starting point.
 
 <p align="center">
   <img src="figures/berlin_07_path.png"
