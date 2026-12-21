@@ -48,7 +48,7 @@ slashes replaced by underscores; for example, `/livox/lidar` becomes
 
 | Data | Output path | Contents |
 | --- | --- | --- |
-| Camera | `images/<topic>/` | Original JPEG/PNG frames and `index.csv` |
+| Camera | `images/<topic>/` | Original JPEG frames and `index.csv` |
 | LiDAR | `pointclouds/<topic>/` | One binary PCD file per scan and `index.csv` |
 | IMU | `tables/<topic>.csv` | Orientation quaternion (XYZW), acceleration (m/s²), and angular velocity (rad/s) |
 | GNSS | `tables/<topic>.csv` | Latitude and longitude (degrees), and altitude (meters) |
