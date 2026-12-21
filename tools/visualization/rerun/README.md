@@ -4,7 +4,7 @@ Rerun displays *Berlin Waters* camera images, LiDAR scans, IMU plots, and GNSS
 positions without ROS 2. Complete the [Python setup](../../../README.md#installation)
 and run commands from the repository root.
 
-For Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#decode-cloudini-mcap) first.
+Cloudini-compressed MCAP bags are read directly; no bag conversion is needed.
 
 ## View a bag directly
 

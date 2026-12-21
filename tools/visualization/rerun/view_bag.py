@@ -19,6 +19,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
+from tools.cloudini import COMPRESSED_TYPE, POINTCLOUD_TYPES, MessageDecoder, deserialize_message
 from tools.extraction.extract import (
     BagInspectionError,
     create_bag_reader,
@@ -45,6 +46,7 @@ SUPPORTED_TYPES = {
     CAMERA_IMAGE_TYPE,
     CAMERA_INFO_TYPE,
     POINTCLOUD_TYPE,
+    COMPRESSED_TYPE,
     IMU_TYPE,
     GNSS_TYPE,
 }
@@ -201,14 +203,6 @@ def gnss_name(topic: str) -> str:
 
 def build_view_plan(reader: Any) -> BagViewPlan:
     """Select directly visualizable connections from an open bag reader."""
-    if any(
-        c.msgtype == "point_cloud_interfaces/msg/CompressedPointCloud2"
-        for c in reader.connections
-    ):
-        raise ViewerError(
-            "Cloudini-compressed point clouds: decode the bag first with "
-            "tools/extraction/decode_cloudini.py (see the extraction guide)"
-        )
     selected = []
     camera_entities = set()
     lidar_entities = set()
@@ -222,7 +216,7 @@ def build_view_plan(reader: Any) -> BagViewPlan:
         selected.append(connection)
         if connection.msgtype in {CAMERA_IMAGE_TYPE, CAMERA_INFO_TYPE}:
             camera_entities.add(camera_entity(connection.topic))
-        elif connection.msgtype == POINTCLOUD_TYPE:
+        elif connection.msgtype in POINTCLOUD_TYPES:
             lidar_entities.add(lidar_entity(connection.topic))
     if not selected:
         raise ViewerError("bag contains no directly visualizable Berlin Waters topics")
@@ -456,7 +450,7 @@ def log_message(
         log_camera_image(rr, recording, connection.topic, message)
     elif connection.msgtype == CAMERA_INFO_TYPE:
         log_camera_info(rr, recording, connection.topic, message, state)
-    elif connection.msgtype == POINTCLOUD_TYPE:
+    elif connection.msgtype in POINTCLOUD_TYPES:
         log_pointcloud(rr, recording, connection.topic, message, maximum_points)
     elif connection.msgtype == IMU_TYPE and should_log_imu(
         connection.topic, timestamp_ns, imu_maximum_hz, state
@@ -511,6 +505,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     validate_arguments(parser, arguments)
     bag_path = arguments.bag.expanduser().resolve()
+    if bag_path.is_file() and bag_path.suffix == ".mcap":
+        bag_path = bag_path.parent
     if not bag_path.is_dir() or not (bag_path / "metadata.yaml").is_file():
         print(f"error: ROS 2 bag directory is invalid: {bag_path}", file=sys.stderr)
         return 2
@@ -521,6 +517,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         with create_bag_reader(bag_path) as reader:
             plan = build_view_plan(reader)
+            decoder = MessageDecoder() if any(c.msgtype == COMPRESSED_TYPE for c in plan.connections) else None
             start_ns = plan.bag_start_ns + int(arguments.start * 1_000_000_000)
             stop_ns = plan.bag_end_ns
             if arguments.duration is not None:
@@ -564,7 +561,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         arguments.rate,
                     )
                     try:
-                        message = reader.deserialize(rawdata, connection.msgtype)
+                        message = deserialize_message(reader, rawdata, connection.msgtype, decoder)
                         log_message(
                             rr,
                             recording,
@@ -608,7 +605,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except Exception as error:
         print(f"error: direct bag visualization failed: {error}", file=sys.stderr)
         return 1
-    return 0
+    return 1 if state.failed else 0
 
 
 if __name__ == "__main__":

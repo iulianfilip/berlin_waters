@@ -15,10 +15,16 @@ from typing import Any, Iterable, Sequence, TextIO
 
 import numpy as np
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+from tools.cloudini import COMPRESSED_TYPE, POINTCLOUD_TYPES, MessageDecoder, deserialize_message
+
 
 SUPPORTED_MESSAGE_TYPES = {
     "sensor_msgs/msg/CompressedImage": "compressed images",
     "sensor_msgs/msg/PointCloud2": "PCD/PLY point clouds",
+    COMPRESSED_TYPE: "Cloudini PCD/PLY point clouds",
     "sensor_msgs/msg/Imu": "IMU CSV",
     "sensor_msgs/msg/NavSatFix": "GNSS CSV",
 }
@@ -26,6 +32,7 @@ SUPPORTED_MESSAGE_TYPES = {
 OUTPUT_FORMATS = {
     "sensor_msgs/msg/CompressedImage": "compressed_image",
     "sensor_msgs/msg/PointCloud2": "pointcloud",
+    COMPRESSED_TYPE: "pointcloud",
     "sensor_msgs/msg/Imu": "csv",
     "sensor_msgs/msg/NavSatFix": "csv",
 }
@@ -276,7 +283,7 @@ def planned_output_path(plan: TopicPlan) -> str | None:
     stem = sanitize_topic_name(plan.topic)
     if plan.message_type == "sensor_msgs/msg/CompressedImage":
         return f"images/{stem}"
-    if plan.message_type == "sensor_msgs/msg/PointCloud2":
+    if plan.message_type in POINTCLOUD_TYPES:
         return f"pointclouds/{stem}"
     if plan.message_type in OUTPUT_FORMATS:
         return f"tables/{stem}.csv"
@@ -805,7 +812,7 @@ def write_pointcloud_index(
 def create_bag_reader(bag_path: Path) -> Any:
     """Create a ROS 2 Humble-compatible rosbags reader."""
     try:
-        from rosbags.highlevel import AnyReader
+        from tools.bag_reader import BagReader
         from rosbags.typesys import Stores, get_typestore
     except ImportError as error:
         raise BagInspectionError(
@@ -813,7 +820,7 @@ def create_bag_reader(bag_path: Path) -> Any:
         ) from error
 
     default_typestore = get_typestore(Stores.ROS2_HUMBLE)
-    return AnyReader([bag_path], default_typestore=default_typestore)
+    return BagReader(bag_path, default_typestore=default_typestore)
 
 
 def extract_tabular_topics(
@@ -1055,7 +1062,7 @@ def extract_pointcloud_topics(
     cloud_plans = {
         plan.topic: plan
         for plan in inspection.topics
-        if plan.selected and plan.message_type == "sensor_msgs/msg/PointCloud2"
+        if plan.selected and plan.message_type in POINTCLOUD_TYPES
     }
     if not cloud_plans:
         return {}
@@ -1101,9 +1108,10 @@ def extract_pointcloud_topics(
                 connection
                 for connection in reader.connections
                 if connection.topic in cloud_plans
-                and connection.msgtype == "sensor_msgs/msg/PointCloud2"
+                and connection.msgtype in POINTCLOUD_TYPES
                 and connection.topic in output_paths
             ]
+            decoder = MessageDecoder() if any(c.msgtype == COMPRESSED_TYPE for c in connections) else None
             for connection, timestamp_ns, rawdata in reader.messages(
                 connections=connections
             ):
@@ -1112,7 +1120,7 @@ def extract_pointcloud_topics(
                 message_indices[topic] += 1
                 staged_paths: list[tuple[Path, Path]] = []
                 try:
-                    message = reader.deserialize(rawdata, connection.msgtype)
+                    message = deserialize_message(reader, rawdata, connection.msgtype, decoder)
                     cloud = decode_pointcloud2(message)
                     stem = f"{scan_index:06d}"
                     final_path = output_paths[topic] / f"{stem}.{output_format}"
@@ -1494,6 +1502,8 @@ def inspect_bag(
     requested_topics: Iterable[str] = (),
 ) -> BagInspection:
     """Inspect connections in a ROS 2 bag without reading message payloads."""
+    if bag_path.is_file() and bag_path.suffix == ".mcap":
+        bag_path = bag_path.parent
     if not bag_path.is_dir():
         raise BagInspectionError(f"bag directory does not exist: {bag_path}")
     if not (bag_path / "metadata.yaml").is_file():
@@ -1523,14 +1533,6 @@ def inspect_bag(
         for (topic, message_type), count in connection_counts.items()
     )
     plans = build_topic_plans(connections, selection.selected_topics)
-    if any(
-        plan.selected and plan.message_type == "point_cloud_interfaces/msg/CompressedPointCloud2"
-        for plan in plans
-    ):
-        raise BagInspectionError(
-            "Cloudini-compressed point clouds: decode the bag first with "
-            "tools/extraction/decode_cloudini.py (see the extraction guide)"
-        )
     return BagInspection(
         bag_path,
         plans,
@@ -1639,6 +1641,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     bag_path = args.bag.expanduser().resolve()
+    if bag_path.is_file() and bag_path.suffix == ".mcap":
+        bag_path = bag_path.parent
     try:
         inspection = inspect_bag(bag_path, args.sensor, args.topic)
     except (BagInspectionError, ValueError) as error:
@@ -1700,7 +1704,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     print(f"Manifest: {manifest_path}")
-    return 0
+    return 1 if any(r.status in {"failed", "partial"} for r in extraction_results.values()) else 0
 
 
 if __name__ == "__main__":

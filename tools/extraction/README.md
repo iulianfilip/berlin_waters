@@ -1,93 +1,82 @@
 # Data extraction
 
-Export images, point clouds, IMU, and GNSS data from a *Berlin Waters* ROS 2
-bag without installing ROS 2. Complete the [Python setup](../../README.md#installation)
-and run these commands from the repository root. Pass the bag **directory**
-containing `metadata.yaml` and `.mcap` or `.db3` files.
+Export camera images, LiDAR scans, IMU, and GNSS from *Berlin Waters* bags.
+Run the [tools setup](../../README.md#installation) once. **ROS 2 and an
+intermediate decoded bag are not required**: the extractor reads
+Cloudini-compressed MCAP and standard MCAP/SQLite bags directly.
 
-## Decode Cloudini MCAP
+## Extract data
 
-Install a **Cloudini V6-capable** `cloudini_rosbag_converter` from the
-[Cloudini releases](https://github.com/facontidavide/cloudini/releases), or
-[build it from source](https://github.com/facontidavide/cloudini#compile-instructions).
-The converter runs without ROS 2.
+Run from the repository root. Pass the scene directory containing
+`metadata.yaml` and its `.mcap` or `.db3` files:
 
 ```bash
-.venv/bin/python tools/extraction/decode_cloudini.py \
-  /path/to/berlin_00 /path/to/decoded/berlin_00 \
-  --converter /path/to/cloudini_rosbag_converter
+.venv/bin/python tools/extraction/extract.py \
+  /path/to/berlin_00 /path/to/berlin_00_extracted
 ```
 
-The output is a standard ROS 2 MCAP bag with the same filenames and topics.
-Use this decoded directory with the extractor, Rerun, RViz, or `ros2 bag play`.
-The source is unchanged; the output directory must be new. ROS 2 is not required
-for decoding. If the converter is on `PATH`, omit `--converter`.
-
-## Run the extractor
-
-Export all supported data:
+Select a sensor or an exact topic:
 
 ```bash
 .venv/bin/python tools/extraction/extract.py \
-  /path/to/berlin_06 /path/to/berlin_06_extracted
-```
-
-Export one sensor or one exact topic:
-
-```bash
-.venv/bin/python tools/extraction/extract.py \
-  /path/to/berlin_06 /path/to/berlin_06_livox \
-  --sensor livox
+  /path/to/berlin_00 /path/to/berlin_00_livox --sensor livox
 
 .venv/bin/python tools/extraction/extract.py \
-  /path/to/berlin_06 /path/to/berlin_06_left_camera \
+  /path/to/berlin_00 /path/to/berlin_00_left_camera \
   --topic /zed/zed_node/left/image_rect_color/compressed
 ```
 
-Repeat `--sensor` or `--topic` to select multiple streams. When both are used,
-the extractor includes topics matching either selector. A sensor selects its
-entire namespace; use `--topic` for a particular stream. Sensor names are
-`velodyne` (`vlp32`), `livox`, `zed2i` (`zed`), `xsens`, and `ublox`.
-With no selectors, all supported topics are exported.
+Sensor names are `velodyne`, `livox`, `zed2i`, `xsens`, and `ublox`.
+Repeat `--sensor` or `--topic` to combine streams. With no selectors, all
+supported topics are exported. A `.mcap` filename with a sibling
+`metadata.yaml` is also accepted; all parts listed in that metadata are read.
 
 ## Output
 
-For a seven-column IMU CSV and scene information, select one IMU topic:
+| Data | Files |
+| --- | --- |
+| Camera images | `images/<topic>/`: original JPEG/PNG files and `index.csv` |
+| LiDAR scans | `pointclouds/<topic>/`: binary PCD files and `index.csv` |
+| IMU and GNSS | One CSV per topic under `tables/` |
+| Extraction report | `manifest.json`: exported counts, paths, and any errors |
+
+Use `--pointcloud-format ply` for PLY scans. Point fields such as intensity,
+ring, and point time are retained; points with non-finite XYZ or intensity
+are omitted. Image bytes are copied without re-encoding. Index files include
+bag and message-header timestamps. Use a new output directory for each run.
+
+## Seven-column IMU CSV
 
 ```bash
-.venv/bin/python tools/extraction/extract.py /path/to/berlin_06 \
+.venv/bin/python tools/extraction/extract.py /path/to/berlin_00 \
   --topic /xsens/imu/data --imu-format compact
 ```
 
-This writes two files in `extracted/berlin_06/`:
-
-- `berlin_06_imu.csv`: the seven columns below.
-- `berlin_06_info.txt`: scene name, first and last bag timestamps in Unix
-  seconds (two decimal places), and CSV columns with units.
+This writes `berlin_00_imu.csv` and `berlin_00_info.txt` in
+`extracted/berlin_00/`. The CSV columns are:
 
 ```text
 timestamp_unix,acc_x,acc_y,acc_z,gyro_x,gyro_y,gyro_z
 ```
 
-Time is the Unix bag timestamp in seconds; acceleration is in m/s² and angular
-velocity in rad/s.
+Time is Unix bag time in seconds; acceleration is in m/s² and angular velocity
+in rad/s. The information file lists the bag start/finish timestamps and column
+units. An explicit output path overrides the default directory.
 
-The bag timestamps cover all recorded topics. An explicit output path overrides
-the default scene directory. Use a directory reserved for these two files.
+## Optional: create a standard MCAP bag
 
-Standard extraction uses the following layout:
+Use this only when you need standard `PointCloud2` messages for ROS 2 playback
+or another application:
 
-| Data | Files |
-| --- | --- |
-| Compressed camera images | `images/<topic>/` with original `.jpg` or `.png` files and `index.csv` |
-| LiDAR scans | `pointclouds/<topic>/` with binary PCD files and `index.csv` |
-| IMU and GNSS | One CSV per topic under `tables/` |
-| Extraction report | `manifest.json` with topic counts, output paths, and results |
+```bash
+.venv/bin/python tools/extraction/decode_cloudini.py \
+  /path/to/berlin_00 /path/to/decoded/berlin_00
+```
 
-Append `--pointcloud-format ply` to write binary PLY scans instead of PCD. The
-point-cloud exporter retains supported fields such as intensity, ring, and
-time; points with non-finite coordinates or intensity are omitted. Image data
-is copied without re-encoding. CSV and index files include exact bag and
-message-header timestamps.
+The Cloudini converter is installed automatically on Linux x86_64 and runs
+without ROS 2 or FUSE. On other platforms, pass
+`--converter /path/to/cloudini_rosbag_converter`. Filenames, topic names, and
+recording times are retained. The source is unchanged; the output directory
+must be new. The output remains MCAP; no DB3 conversion is needed.
 
 Pass `--help` to either script for all options.

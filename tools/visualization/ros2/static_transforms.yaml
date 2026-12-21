@@ -1,26 +1,23 @@
+# Sensor poses from config/extrinsics.yaml. Parent: Xsens IMU body frame.
 schema_version: 1
-# Parent axes: +x forward, +y left, +z up. The imu_link origin is the Xsens
-# center and boat-frame origin in the supplied May 2025 extrinsics document.
 transforms:
-  - parent_frame: imu_link
-    child_frame: velodyne_VLP32
-    translation: [0.0, 0.0, 0.1908]
-    rotation_rpy: [0.0, 0.0, 0.0]
-  - parent_frame: imu_link
-    child_frame: livox_frame
-    translation: [0.1848, 0.0, 0.0056]
-    rotation_rpy: [0.0, 0.0, 0.0]
-  - parent_frame: imu_link
-    child_frame: zed_imu_link
-    translation: [0.1670, 0.0, 0.1062]
-    rotation_rpy: [0.0, 0.0, 0.0]
-  - parent_frame: imu_link
-    child_frame: zed_left_camera_optical_frame
-    translation: [0.1670, 0.0600, 0.1062]
-    # ROS optical axes: +z forward, +x right, +y down.
-    rotation_rpy: [-1.5707963267948966, 0.0, -1.5707963267948966]
-  - parent_frame: imu_link
-    child_frame: zed_right_camera_optical_frame
-    translation: [0.1670, -0.0600, 0.1062]
-    # ROS optical axes: +z forward, +x right, +y down.
-    rotation_rpy: [-1.5707963267948966, 0.0, -1.5707963267948966]
+- parent_frame: imu_link
+  child_frame: velodyne_VLP32
+  translation: [0.0, 0.0, 0.1908]
+  rotation_rpy: [0.015828012926133932, 0.009435231657939051, 1.6863154905109348e-07]
+- parent_frame: imu_link
+  child_frame: livox_frame
+  translation: [0.1848, 0.0, 0.0056]
+  rotation_rpy: [-0.011875409773901698, 0.024882237968053403, 0.006821136905511955]
+- parent_frame: imu_link
+  child_frame: zed_imu_link
+  translation: [0.16394922277351745, 0.03677492737899496, 0.10600433385105719]
+  rotation_rpy: [0.0061853047188166616, 0.001294815744215605, 0.0063085524473391556]
+- parent_frame: imu_link
+  child_frame: zed_left_camera_optical_frame
+  translation: [0.165696, 0.059855, 0.105664]
+  rotation_rpy: [-1.5809516497958238, -0.004468039339341743, -1.5599200941247444]
+- parent_frame: imu_link
+  child_frame: zed_right_camera_optical_frame
+  translation: [0.167, -0.06, 0.1062]
+  rotation_rpy: [-1.5809516497958238, -0.004468039339341743, -1.5599200941247444]

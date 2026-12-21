@@ -17,7 +17,7 @@ import numpy as np
 import yaml
 from rosbags.rosbag2 import Reader, Writer
 from rosbags.rosbag2.enums import StoragePlugin
-from rosbags.typesys import Stores, get_typestore
+from rosbags.typesys import Stores, get_typestore, get_types_from_msg
 
 from tools.extraction.decode_cloudini import (
     COMPRESSED_TYPE, POINTCLOUD_TYPE, DecodeError, decode_bag,
@@ -92,13 +92,23 @@ class ConverterIntegrationTests(unittest.TestCase):
                     c = writer.add_connection(topic, kind, typestore=STORE)
                     writer.write(c, timestamp, STORE.serialize_cdr(msg, kind))
             subprocess.run([CONVERTER, "-f", str(raw), "-o", str(compressed / "raw.mcap"), "-c", "--encoding-version", "6"], check=True, capture_output=True)
+            # Match release metadata: the upstream converter carries the old type hash.
+            with Reader(compressed) as reader:
+                for connection in reader.connections:
+                    if connection.msgdef.data:
+                        STORE.register(get_types_from_msg(connection.msgdef.data, connection.msgtype))
+            metadata_path = compressed / "metadata.yaml"
+            metadata = yaml.safe_load(metadata_path.read_text())
+            for item in metadata["rosbag2_bagfile_information"]["topics_with_message_count"]:
+                topic = item["topic_metadata"]
+                topic["type_description_hash"] = STORE.hash_rihs01(topic["type"])
+            metadata_path.write_text(yaml.safe_dump(metadata))
             source_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in compressed.iterdir()}
-            with self.assertRaisesRegex(BagInspectionError, "decode_cloudini.py"):
-                inspect_bag(compressed)
+            self.assertEqual(inspect_bag(compressed).message_count, 4)
             # Selecting only IMU does not require decoding LiDAR.
             self.assertTrue(inspect_bag(compressed, requested_topics=["/xsens/imu/data"]).topics)
-            with Reader(compressed) as reader, self.assertRaisesRegex(ViewerError, "decode_cloudini.py"):
-                build_view_plan(reader)
+            with Reader(compressed) as reader:
+                self.assertEqual(len(build_view_plan(reader).lidar_entities), 2)
             decoded = decode_bag(compressed, root / "decoded", CONVERTER)
             self.assertEqual(source_hashes, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in compressed.iterdir()})
             self.assertEqual({p.name for p in decoded.iterdir()}, {"raw.mcap", "metadata.yaml"})

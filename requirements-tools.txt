@@ -3,3 +3,5 @@ numpy
 PyYAML
 rosbags>=0.11.5,<0.12
 rerun-sdk>=0.38,<0.39
+mcap>=1.7,<2
+wasmtime>=45,<46

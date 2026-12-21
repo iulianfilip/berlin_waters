@@ -15,7 +15,7 @@ sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap \
   ros-humble-compressed-image-transport python3-yaml
 ```
 
-For Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#decode-cloudini-mcap) first.
+For ROS 2 playback of Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#optional-create-a-standard-mcap-bag) first.
 
 ## Start the viewer
 
@@ -40,12 +40,10 @@ ros2 bag play /path/to/berlin_01 --clock
 Playback can be paused, restarted, or stopped independently of RViz. Pass the
 bag directory containing `metadata.yaml` and `.mcap` or `.db3` files.
 
-## Configuration and calibration scope
+## Sensor frames
 
-The supplied transform translations use the sensor mounting measurements.
-LiDAR and IMU rotations use the boat-axis convention; update
-[`static_transforms.yaml`](static_transforms.yaml) when calibrated rotations
-are available.
+The supplied static transforms use [config/extrinsics.yaml](../../../config/extrinsics.yaml).
+The fixed frame is the Xsens body frame, `imu_link`.
 
 Run `python3 tools/visualization/ros2/run_rviz.py --help` for launcher
 options, including `--dry-run` and `--no-transforms`.

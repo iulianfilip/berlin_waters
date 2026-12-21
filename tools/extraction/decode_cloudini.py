@@ -14,6 +14,11 @@ from typing import Any, Sequence
 
 import yaml
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+from tools.cloudini import converter_command
+
 COMPRESSED_TYPE = "point_cloud_interfaces/msg/CompressedPointCloud2"
 POINTCLOUD_TYPE = "sensor_msgs/msg/PointCloud2"
 
@@ -99,7 +104,7 @@ def validate_decoded_bag(bag: Path, document: dict[str, Any]) -> None:
             raise DecodeError("decoded recording timestamps differ from the source")
 
 
-def decode_bag(source: Path, destination: Path, converter: str) -> Path:
+def decode_bag(source: Path, destination: Path, converter: str | None = None) -> Path:
     """Write to a fresh directory, publishing only after successful decoding."""
     bag, document, paths = load_source(source)
     destination = destination.expanduser().absolute()
@@ -107,12 +112,7 @@ def decode_bag(source: Path, destination: Path, converter: str) -> Path:
         raise DecodeError(f"output already exists; choose a new directory: {destination}")
     if destination.resolve() == bag or bag in destination.resolve().parents:
         raise DecodeError("output must be outside the source bag directory")
-    binary = shutil.which(str(Path(converter).expanduser()))
-    if binary is None:
-        raise DecodeError(
-            "Cloudini converter not found; install cloudini_rosbag_converter "
-            "or pass --converter /path/to/cloudini_rosbag_converter"
-        )
+    command = converter_command(converter)
     destination.parent.mkdir(parents=True, exist_ok=True)
     result = decoded_metadata(document)
     from rosbags.rosbag2 import Reader
@@ -130,7 +130,7 @@ def decode_bag(source: Path, destination: Path, converter: str) -> Path:
                 shutil.copyfile(path, staging / path.name)
                 continue
             subprocess.run(
-                [binary, "-f", str(path), "-o", str(staging / path.name), "-d", "-m", "zstd"],
+                [*command, "-f", str(path), "-o", str(staging / path.name), "-d", "-m", "zstd"],
                 check=True,
             )
             if not (staging / path.name).is_file():
@@ -155,8 +155,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("bag", type=Path, help="MCAP bag directory (or a part with metadata.yaml; all listed parts are decoded)")
     parser.add_argument("output", type=Path, help="new decoded bag directory; MCAP filenames are retained")
     parser.add_argument(
-        "--converter", default="cloudini_rosbag_converter",
-        help="Cloudini V6-capable converter executable (default: search PATH)",
+        "--converter", default=None,
+        help="optional converter executable (default: install Cloudini automatically)",
     )
     return parser
 
@@ -168,7 +168,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         print("\nDecoding interrupted", file=sys.stderr)
         return 130
-    except (DecodeError, OSError, ValueError, KeyError, TypeError, yaml.YAMLError, subprocess.CalledProcessError, ImportError) as error:
+    except (RuntimeError, OSError, ValueError, KeyError, TypeError, yaml.YAMLError, subprocess.CalledProcessError, ImportError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     print(f"Decoded bag: {output}")

@@ -1,16 +1,26 @@
 # Berlin Waters tools
 
-Run these scripts from the repository root. The [main README](../README.md#tools)
-has the installation steps. For bag-based tools, pass a scene directory
-containing `metadata.yaml` and one or more `.mcap` or `.db3` files.
+Run from the repository root. First install the tools once:
 
-For Cloudini-compressed bags, [decode the point clouds](extraction/README.md#decode-cloudini-mcap) first.
+```bash
+python3 tools/setup.py
+```
 
-| Workflow | Script or asset | Guide | Requirements |
-| --- | --- | --- | --- |
-| Decode Cloudini MCAP bags | `tools/extraction/decode_cloudini.py` | [Decoding](extraction/README.md#decode-cloudini-mcap) | Cloudini converter and the Python environment |
-| Extract images, point clouds, IMU, and GNSS | `tools/extraction/extract.py` | [Extraction](extraction/README.md) | Python environment from `requirements-tools.txt` |
-| View a bag directly | `tools/visualization/rerun/view_bag.py` | [Rerun](visualization/rerun/README.md) | Same Python environment; no ROS 2 |
-| View extracted files | `tools/visualization/rerun/view.py` | [Rerun](visualization/rerun/README.md) | Same Python environment; no ROS 2 |
-| View a bag in RViz | `tools/visualization/ros2/run_rviz.py` | [ROS 2/RViz](visualization/ros2/README.md) | ROS 2, RViz, and a sourced ROS environment |
-| View a bag in Foxglove | `tools/visualization/foxglove/run_bridge.py` and the supplied layout | [Foxglove](visualization/foxglove/README.md) | ROS 2, `foxglove_bridge`, and Foxglove Desktop |
+This creates `.venv`, installs the Python dependencies and Cloudini decoder,
+and needs an internet connection. Extraction, Rerun, and GT conversion do not
+require ROS 2.
+
+| Task | Guide |
+| --- | --- |
+| Extract images, LiDAR scans, IMU, or GNSS directly from a bag | [Data extraction](extraction/README.md) |
+| View a bag or extracted data without ROS 2 | [Rerun](visualization/rerun/README.md) |
+| View a bag using ROS 2 | [RViz](visualization/ros2/README.md) or [Foxglove](visualization/foxglove/README.md) |
+| Change the sensor tracked by ground truth | [GT frame conversion](ground_truth/README.md) |
+| Create a standard MCAP bag for ROS 2 playback | [Bag decoding](extraction/README.md#optional-create-a-standard-mcap-bag) |
+
+The extractor and Rerun read **Cloudini-compressed MCAP directly**. Pass the
+scene directory containing `metadata.yaml` and `.mcap` files. SQLite `.db3`
+bags are also supported. Each guide provides commands; pass `--help` to a
+script for its full options.
+
+Point-cloud decoding uses [Cloudini](https://github.com/facontidavide/cloudini).

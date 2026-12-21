@@ -1,54 +1,141 @@
-# Boat origin: Xsens IMU at the center of the P-PNT sensor housing.
-# Boat axes: x forward, y left, z up.
-# Positions and translations: meters. Quaternions: [x, y, z, w].
-# Transform convention: p_target = R_target_source * p_source + t_target_source.
-reference_frame: boat
+# Xsens IMU is the body frame (x forward, y left, z up).
+# left/right_camera_optical are rectified lens frames: x right, y down, z forward.
+# livox denotes Livox Avia. xsens denotes the xsens_imu body frame.
+# vlp32 denotes Velodyne, vlp32_to_xsens -> expressing vlp32 cloud into xsens frame
 
-# Sensor origins expressed in the boat frame. These entries specify positions only.
-mounting_positions:
-  xsens_imu: [0.0, 0.0, 0.0]
-  velodyne_vlp32: [0.0, 0.0, 0.1908]
-  livox_avia: [0.1848, 0.0, 0.0056]
-  zed_left_camera: [0.1670, 0.0600, 0.1062]
-  zed_right_camera: [0.1670, -0.0600, 0.1062]
+# T = [R t; 0 0 0 1], stored as one row-major list:
+#     [r00 r01 r02 tx,
+#      r10 r11 r12 ty,
+#      r20 r21 r22 tz,
+#       0   0   0   1]
+# R is the 3x3 rotation; t = [tx ty tz]^T is translation in metres.
+# p_target = R * p_source + t.
 
-# Antenna origins expressed in the boat frame; no antenna rotations are implied.
-gnss_antenna_lever_arms:
-  ublox_1_front_left: [0.2064, 0.2948, 0.0590]
-  ublox_2_front_right: [0.2064, -0.2948, 0.0590]
-  ublox_3_back_right: [-0.2064, -0.2948, 0.0590]
-  xsens_gnss_back_left: [-0.2064, 0.2948, 0.0590]
-  javad_front_left: [0.1549, 0.6652, 0.0440]
-  javad_front_right: [0.1549, -0.5536, 0.0440]
-  javad_back_right: [-1.0926, -0.5536, 0.0980]
+body_frame: xsens_imu
 
-# Nominal LiDAR <-> ZED left optical transforms.
-# translation_m is the source origin expressed in the target frame.
 transforms:
-  velodyne_to_camera:
-    source_frame: velodyne_vlp32
-    target_frame: zed_left_camera_optical_frame
-    translation_m: [0.0600, -0.0846, -0.1670]
-    quaternion_xyzw: [0.5000, -0.5000, 0.5000, 0.5000]
-  camera_to_velodyne:
-    source_frame: zed_left_camera_optical_frame
-    target_frame: velodyne_vlp32
-    translation_m: [0.1670, 0.0600, -0.0846]
-    quaternion_xyzw: [-0.5000, 0.5000, -0.5000, 0.5000]
-  livox_to_camera:
-    source_frame: livox_avia
-    target_frame: zed_left_camera_optical_frame
-    translation_m: [0.0600, 0.1006, 0.0178]
-    quaternion_xyzw: [0.5000, -0.5000, 0.5000, 0.5000]
-  camera_to_livox:
-    source_frame: zed_left_camera_optical_frame
-    target_frame: livox_avia
-    translation_m: [-0.0178, 0.0600, 0.1006]
-    quaternion_xyzw: [-0.5000, 0.5000, -0.5000, 0.5000]
+  # LiDAR-IMU
 
-  # ZED IMU -> left camera housing frame (distinct from the optical frame).
-  zed_imu_to_left_camera:
-    source_frame: zed_imu_link
-    target_frame: zed_left_camera_frame
-    translation_m: [-0.002000000095, -0.023061001673, 0.000217000023]
-    quaternion_xyzw: [0.000415757619, -0.000822092989, -0.002280511893, 0.999996900558]
+  vlp32_to_xsens: [ 0.999955,  0.000149,  0.009434,  0.000000,
+                    0.000000,  0.999875, -0.015827,  0.000000,
+                   -0.009435,  0.015827,  0.999830,  0.190800,
+                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  xsens_to_vlp32: [ 0.999955,  0.000000, -0.009435,  0.001800,
+                    0.000149,  0.999875,  0.015827, -0.003020,
+                    0.009434, -0.015827,  0.999830, -0.190768,
+                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  livox_to_xsens: [ 0.999667, -0.007116,  0.024796,  0.184800,
+                    0.006819,  0.999904,  0.012045,  0.000000,
+                   -0.024880, -0.011871,  0.999620,  0.005600,
+                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  xsens_to_livox: [ 0.999667,  0.006819, -0.024880, -0.184599,
+                   -0.007116,  0.999904, -0.011871,  0.001382,
+                    0.024796,  0.012045,  0.999620, -0.010180,
+                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  # LiDAR-CAMERA
+
+  vlp32_to_left_camera_optical: [ 0.010833, -0.999733,  0.020396,  0.058430,
+                                 -0.000671, -0.020404, -0.999792, -0.083182,
+                                  0.999941,  0.010817, -0.000892, -0.167191,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  left_camera_optical_to_vlp32: [ 0.010833, -0.000671,  0.999941,  0.166492,
+                                 -0.999733, -0.020404,  0.010817,  0.058525,
+                                  0.020396, -0.999792, -0.000892, -0.084505,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  vlp32_to_right_camera_optical: [ 0.010833, -0.999733,  0.020396, -0.061434,
+                                  -0.000671, -0.020404, -0.999792, -0.083182,
+                                   0.999941,  0.010817, -0.000892, -0.167191,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  right_camera_optical_to_vlp32: [ 0.010833, -0.000671,  0.999941,  0.167791,
+                                  -0.999733, -0.020404,  0.010817, -0.061307,
+                                   0.020396, -0.999792, -0.000892, -0.082061,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  livox_to_left_camera_optical: [ 0.003942, -0.999966, -0.007308,  0.059612,
+                                  0.014744,  0.007365, -0.999864,  0.100140,
+                                  0.999884,  0.003834,  0.014773,  0.019470,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  left_camera_optical_to_livox: [ 0.003942,  0.014744,  0.999884, -0.021179,
+                                 -0.999966,  0.007365,  0.003834,  0.058797,
+                                 -0.007308, -0.999864,  0.014773,  0.100274,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  livox_to_right_camera_optical: [ 0.003942, -0.999966, -0.007308, -0.060252,
+                                   0.014744,  0.007365, -0.999864,  0.100140,
+                                   0.999884,  0.003834,  0.014773,  0.019470,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  right_camera_optical_to_livox: [ 0.003942,  0.014744,  0.999884, -0.020706,
+                                  -0.999966,  0.007365,  0.003834, -0.061062,
+                                  -0.007308, -0.999864,  0.014773,  0.099398,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  # CAMERA-IMU
+
+  left_camera_optical_to_xsens: [ 0.010876, -0.010106,  0.999890,  0.165696,
+                                 -0.999931, -0.004578,  0.010830,  0.059855,
+                                  0.004468, -0.999938, -0.010155,  0.105664,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  xsens_to_left_camera_optical: [ 0.010876, -0.999931,  0.004468,  0.057577,
+                                 -0.010106, -0.004578, -0.999938,  0.107607,
+                                  0.999890,  0.010830, -0.010155, -0.165253,
+                                  0.000000,  0.000000,  0.000000,  1.000000]
+
+  right_camera_optical_to_xsens: [ 0.010876, -0.010106,  0.999890,  0.167000,
+                                  -0.999931, -0.004578,  0.010830, -0.060000,
+                                   0.004468, -0.999938, -0.010155,  0.106200,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  xsens_to_right_camera_optical: [ 0.010876, -0.999931,  0.004468, -0.062287,
+                                  -0.010106, -0.004578, -0.999938,  0.107607,
+                                   0.999890,  0.010830, -0.010155, -0.165253,
+                                   0.000000,  0.000000,  0.000000,  1.000000]
+
+  zed_imu_to_left_camera_optical: [ 0.004562, -0.999933,  0.010659,  0.023061,
+                                   -0.008840, -0.010699, -0.999904, -0.000217,
+                                    0.999951,  0.004467, -0.008888, -0.002000,
+                                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  left_camera_optical_to_zed_imu: [ 0.004562, -0.008840,  0.999951,  0.001893,
+                                   -0.999933, -0.010699,  0.004467,  0.023066,
+                                    0.010659, -0.999904, -0.008888, -0.000481,
+                                    0.000000,  0.000000,  0.000000,  1.000000]
+
+  zed_imu_to_right_camera_optical: [ 0.004562, -0.999933,  0.010659, -0.096803,
+                                    -0.008840, -0.010699, -0.999904, -0.000217,
+                                     0.999951,  0.004467, -0.008888, -0.002000,
+                                     0.000000,  0.000000,  0.000000,  1.000000]
+
+  right_camera_optical_to_zed_imu: [ 0.004562, -0.008840,  0.999951,  0.002440,
+                                    -0.999933, -0.010699,  0.004467, -0.096790,
+                                     0.010659, -0.999904, -0.008888,  0.000797,
+                                     0.000000,  0.000000,  0.000000,  1.000000]
+
+# ROS frame IDs used in the bags.
+frame_ids:
+  xsens_imu: imu_link
+  vlp32: velodyne_VLP32
+  livox: livox_frame
+  left_camera_optical: zed_left_camera_optical_frame
+  right_camera_optical: zed_right_camera_optical_frame
+  zed_imu: zed_imu_link
+
+# Antenna positions in the body frame [x, y, z], in metres.
+# Antenna outputs retain body axes: these positions do not define antenna rotations.
+gnss_antenna_lever_arms:
+  ublox_1_front_left: [0.2064, 0.2948, 0.059]
+  ublox_2_front_right: [0.2064, -0.2948, 0.059]
+  ublox_3_back_right: [-0.2064, -0.2948, 0.059]
+  xsens_gnss_back_left: [-0.2064, 0.2948, 0.059]
+  javad_front_left: [0.1549, 0.6652, 0.044]
+  javad_front_right: [0.1549, -0.5536, 0.044]
+  javad_back_right: [-1.0926, -0.5536, 0.098]

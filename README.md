@@ -42,14 +42,14 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 ![Sensor setup, additional view](figures/AuroraSetup_2.png)
 
-## Intrinsic and Extrinsic Parameters
+## Sensor Calibration
 
-Calibration parameters are shared across all scenes:
+[Sensor poses and GNSS antenna offsets](config/extrinsics.yaml) and
+[rectified stereo camera calibration](config/camera_intrinsics.yaml) are
+provided in `config/`. The body frame is the Xsens IMU.
 
-- [Sensor extrinsics and GNSS antenna offsets](config/extrinsics.yaml)
-- [Rectified stereo camera intrinsics](config/camera_intrinsics.yaml)
-
-See the [calibration guide](config/README.md) for coordinate frames and usage.
+See the [calibration guide](config/README.md) for frame names and units.
+To obtain GT for another sensor, use the [GT frame conversion tool](tools/ground_truth/README.md).
 
 ## Scene Overview
 
@@ -91,44 +91,27 @@ The following table summarizes date of collection, file size, the duration and t
 
 ## Tools
 
-Visualize *Berlin Waters* bags with `ros2 bag play` and our
-[RViz visualizer](tools/visualization/ros2/README.md), which provides a sensor
-layout and static transforms. A [Foxglove viewer](tools/visualization/foxglove/README.md)
-is also available. Users without ROS 2 can inspect bags and extracted files
-with [Rerun](tools/visualization/rerun/README.md). Use the
-[data extractor](tools/extraction/README.md) to export camera images, LiDAR
-point clouds, and IMU and GNSS data. The linked guides provide examples.
-
-For Cloudini-compressed MCAP bags, [decode the point clouds](tools/extraction/README.md#decode-cloudini-mcap) before using the extractor, Rerun, or ROS 2 playback.
+- **Extract data:** export images, LiDAR scans, IMU, and GNSS directly from compressed MCAP bags with the [extractor](tools/extraction/README.md).
+- **Visualize:** use [Rerun](tools/visualization/rerun/README.md) without ROS 2, or the supplied [RViz](tools/visualization/ros2/README.md) and [Foxglove](tools/visualization/foxglove/README.md) layouts.
+- **Convert GT:** generate a trajectory for [any calibrated sensor frame](tools/ground_truth/README.md).
 
 ### Installation
 
-Install Git, clone the repository, and run commands from its root directory:
+Requires **Python 3.10 or newer**. On Ubuntu:
 
 ```bash
-sudo apt install git
+sudo apt install git python3-venv
 git clone https://github.com/DLR-KN/BerlinWaters.git berlin_waters
 cd berlin_waters
+python3 tools/setup.py
 ```
 
-**ROS 2 visualization:** ROS 2 Humble on Ubuntu 22.04, with `rosbag2`, `rviz2`,
-`tf2_ros`, `compressed_image_transport`, and `python3-yaml`. Follow the
-[RViz guide](tools/visualization/ros2/README.md) for installation and playback.
-Foxglove additionally requires `foxglove_bridge` and Foxglove Desktop; see its
-[guide](tools/visualization/foxglove/README.md).
+Setup installs the Python dependencies and Cloudini decoder automatically.
+Run scripts with `.venv/bin/python`; no ROS 2 installation is needed for
+extraction, Rerun, or GT conversion. **Compressed MCAP bags can be used directly.**
 
-**Rerun and extraction:** Python 3.10 and `python3-venv`. Install the Python
-dependencies:
-
-```bash
-sudo apt install python3-venv
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-tools.txt
-```
-
-Use `.venv/bin/python` for Rerun and extraction. Pass the scene's bag directory
-containing `metadata.yaml` and `.mcap` or `.db3` files. See the [tools overview](tools/README.md)
-for all scripts.
+See the [tools overview](tools/README.md) for commands. The RViz and Foxglove
+guides include the additional ROS 2 requirements.
 
 ## Scene Details
 

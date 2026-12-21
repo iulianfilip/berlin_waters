@@ -1,30 +1,33 @@
-# Sensor Calibration
+# Sensor calibration
 
-These parameters apply to all *Berlin Waters* scenes.
+Use these files with all *Berlin Waters* scenes:
 
-| File | Contents |
+| File | Use |
 | --- | --- |
-| [extrinsics.yaml](extrinsics.yaml) | Sensor positions, GNSS antenna offsets, and frame transformations |
-| [camera_intrinsics.yaml](camera_intrinsics.yaml) | Left and right rectified camera parameters at 1920 × 1080 pixels |
+| [extrinsics.yaml](extrinsics.yaml) | Positions and orientations between sensors, plus GNSS antenna offsets |
+| [camera_intrinsics.yaml](camera_intrinsics.yaml) | Left and right rectified camera calibration at 1920 × 1080 |
 
-## Extrinsics
+## Sensor frames
 
-The **boat frame** originates at the Xsens IMU: **x forward, y left, z up**. All positions and translations are in **meters**.
+The **body frame is the Xsens IMU**: x forward, y left, z up. Camera optical
+frames use x right, y down, z forward. Translations are in metres.
 
-- `mounting_positions`: sensor origins in the boat frame.
-- `gnss_antenna_lever_arms`: antenna origins in the boat frame.
-- `transforms`: rotations and translations from `source_frame` to `target_frame`, using:
+In `extrinsics.yaml`, a name such as `vlp32_to_xsens` means **convert Velodyne
+points into the Xsens body frame**. Each transform is a 4 × 4 matrix stored row
+by row; its last column contains the translation. `frame_ids` maps sensor names
+to their ROS frame IDs.
 
-  ```text
-  p_target = R_target_source * p_source + t_target_source
-  ```
+## Camera calibration
 
-`translation_m` is expressed in the target frame; `quaternion_xyzw` uses **[x, y, z, w]** order. Position entries do not specify rotations. Match sensor identifiers to the corresponding ROS `frame_id` in your bag.
+Choose `cameras.left` or `cameras.right` in `camera_intrinsics.yaml`.
+`K` contains focal lengths and the image centre in pixels; `D` contains
+distortion coefficients. `R` and `P` are the rectification and projection
+matrices. These values apply to the recorded rectified images; use `P` for
+stereo projection.
 
-The **camera optical frame** uses **x right, y down, z forward**. LiDAR-camera transforms use the left optical frame; the ZED IMU-camera transform uses the distinct **`zed_left_camera_frame`** housing frame.
+## Ground truth for another sensor
 
-## Camera Intrinsics
-
-Select the `left` or `right` camera entry. `K` is the 3 × 3 intrinsic matrix, `D` contains distortion coefficients, `R` is the 3 × 3 rectification matrix, and `P` is the 3 × 4 projection matrix. Matrices are stored **row by row**.
-
-These parameters apply to the recorded **rectified** images. Focal lengths and principal point are in pixels; distortion coefficients are zero for this image model. Use each camera's `P` matrix for stereo projection, including the right camera's translation term.
+The supplied GT tracks the Xsens body frame. Use the
+[GT conversion tool](../tools/ground_truth/README.md) to obtain trajectories
+for any calibrated sensor or GNSS antenna. The tool reads this calibration
+directly and preserves the GT timestamps and world frame.
