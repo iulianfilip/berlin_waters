@@ -59,10 +59,10 @@ The following table summarizes date of collection, file size, the duration and t
 <!--
 | Scene | Date of Collection | File Size | Duration [min] | Distance [km] | Velodyne LiDAR | Livox LiDAR | ZED 2i Camera | Xsens IMU | 3× u-blox | Xsens GNSS | 3× RINEX | Sonar | Description |
 |:---|:---|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| `berlin_00` | May 22, 2025 | 9.02 GB | 10.3 | 1.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, bridge passage, loop closure |
-| `berlin_01` | May 22, 2025 | 14.33 GB | 17.0 | 2.26 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, loop closure, vessel traffic |
-| `berlin_02` | May 22, 2025 | 17.62 GB | 19.7 | 2.67 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port and vegetation-dominated areas, loop closure, bridges |
-| `berlin_03` | May 22, 2025 | 21.75 GB | 21.9 | 3.53 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Vegetation-dominated area, loop closure |
+| `berlin_00` | May 22, 2025 | 9.02 GB | 10.3 | 1.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, bridge passage, scene revisiting |
+| `berlin_01` | May 22, 2025 | 14.33 GB | 17.0 | 2.26 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, scene revisiting, vessel traffic |
+| `berlin_02` | May 22, 2025 | 17.62 GB | 19.7 | 2.67 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port and vegetation-dominated areas, scene revisiting, bridges |
+| `berlin_03` | May 22, 2025 | 21.75 GB | 21.9 | 3.53 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Vegetation-dominated area, scene revisiting |
 | `berlin_04` | May 21, 2025 | 17.44 GB | 18.6 | 2.65 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Urban area, bridge passage |
 | `berlin_05` | May 20, 2025 | 27.78 GB | 28.8 | 1.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Water lock entry and exit |
 | `berlin_06` | May 22, 2025 | 12.33 GB | 12.3 | 0.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Water lock entry and exit |
@@ -132,13 +132,9 @@ for all scripts.
 
 ## Scene Details
 
-**Available data:** LiDAR, stereo camera, IMU, and GNSS.
-
-Trajectories use the LLA ground truth and are shown on north-up aerial imagery. Colour indicates progression from start to finish.
-
 #### `berlin_00`
 
-**Note:** This scene covers a port area with a bridge passing and a clear loop-closure opportunity.
+This scene covers a port area with a bridge passing and scene revisiting.
 
 <p align="center">
   <img src="figures/berlin_00_path.png"
@@ -154,7 +150,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_01`
 
-**Note:** This scene covers a port area with a loop-closure opportunity.
+This scene covers a port area with scene revisiting.
 
 <p align="center">
   <img src="figures/berlin_01_path.png"
@@ -170,7 +166,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_02`
 
-**Note:** This scene covers port and vegetation-dominated areas with a loop-closure opportunity, bridge passings, and vessel encounters.
+This scene covers port and vegetation-dominated areas with scene revisiting, bridge passings, and vessel encounters.
 
 <p align="center">
   <img src="figures/berlin_02_path.png"
@@ -186,7 +182,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_03`
 
-**Note:** This scene covers a forward and backward vegetation-dominated canal trajectory.
+This scene covers a forward and backward vegetation-dominated canal trajectory.
 
 <p align="center">
   <img src="figures/berlin_03_path.png"
@@ -202,7 +198,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_04`
 
-**Note:** This scene covers an urban area with bridge passings and vessel encounters.
+This scene covers an urban area with bridge passings and vessel encounters.
 
 <p align="center">
   <img src="figures/berlin_04_path.png"
@@ -218,7 +214,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_05`
 
-**Note:** This scene covers entry into and exit from a water lock, including a vessel encounter.
+This scene covers entry into and exit from a water lock, including a vessel encounter.
 
 <p align="center">
   <img src="figures/berlin_05_path.png"
@@ -234,7 +230,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_06`
 
-**Note:** This scene covers entry into and exit from a water lock.
+This scene covers entry into and exit from a water lock.
 
 <p align="center">
   <img src="figures/berlin_06_path.png"
@@ -250,7 +246,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_07`
 
-**Note:** This scene follows a large circuit through canals and river sections.
+This scene follows a large circuit through canals and river sections.
 
 <p align="center">
   <img src="figures/berlin_07_path.png"
