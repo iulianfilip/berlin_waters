@@ -95,7 +95,7 @@ cd berlin_waters
 python3 tools/setup.py
 ```
 
-Setup creates `.venv` and installs all dependencies for **extraction, Rerun visualization, and GT conversion**, including the Cloudini decoder. No further installation or bag conversion is needed for these tools. Run commands with `.venv/bin/python`.
+Setup creates `.venv` and installs all dependencies for **extraction, Rerun visualization, and GT conversion**, including the Cloudini decoder.
 
 ### Available Tools
 

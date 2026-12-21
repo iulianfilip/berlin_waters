@@ -11,8 +11,7 @@ python3 tools/setup.py
 
 Requires Python 3.10 or newer and an internet connection. Setup creates
 `.venv` and installs all dependencies for **extraction, Rerun visualization,
-and GT conversion**, including Cloudini. No further installation or bag
-conversion is needed for these tools. Run commands with `.venv/bin/python`.
+and GT conversion**, including Cloudini.
 
 RViz and Foxglove require a separate ROS 2 installation; their guides list
 the required packages and bag preparation.
