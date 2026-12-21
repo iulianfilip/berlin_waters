@@ -8,7 +8,7 @@
 #      r10 r11 r12 ty,
 #      r20 r21 r22 tz,
 #       0   0   0   1]
-# R is the 3x3 rotation; t = [tx ty tz]^T is translation in metres.
+# R is the 3x3 rotation; t = [tx ty tz]^T is translation in meters.
 # p_target = R * p_source + t.
 
 body_frame: xsens_imu
@@ -129,7 +129,7 @@ frame_ids:
   right_camera_optical: zed_right_camera_optical_frame
   zed_imu: zed_imu_link
 
-# Antenna positions in the body frame [x, y, z], in metres.
+# Antenna positions in the body frame [x, y, z], in meters.
 # Antenna outputs retain body axes: these positions do not define antenna rotations.
 gnss_antenna_lever_arms:
   ublox_1_front_left: [0.2064, 0.2948, 0.059]

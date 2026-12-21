@@ -6,7 +6,7 @@ the world frame, timestamps, and number of poses.
 
 Complete the [tools setup](../../README.md#installation), then run from the
 repository root. Input must be **TUM poses**: `timestamp x y z qx qy qz qw`,
-with positions in metres and XYZW quaternions. Space- and comma-separated
+with positions in meters and XYZW quaternions. Space- and comma-separated
 files are accepted.
 
 ## Convert a trajectory

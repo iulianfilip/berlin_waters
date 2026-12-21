@@ -10,7 +10,7 @@ Use these files with all *Berlin Waters* scenes:
 ## Sensor frames
 
 The **body frame is the Xsens IMU**: x forward, y left, z up. Camera optical
-frames use x right, y down, z forward. Translations are in metres.
+frames use x right, y down, z forward. Translations are in meters.
 
 In `extrinsics.yaml`, a name such as `vlp32_to_xsens` means **convert Velodyne
 points into the Xsens body frame**. Each transform is a 4 × 4 matrix stored row
@@ -20,7 +20,7 @@ to their ROS frame IDs.
 ## Camera calibration
 
 Choose `cameras.left` or `cameras.right` in `camera_intrinsics.yaml`.
-`K` contains focal lengths and the image centre in pixels; `D` contains
+`K` contains focal lengths and the image center in pixels; `D` contains
 distortion coefficients. `R` and `P` are the rectification and projection
 matrices. These values apply to the recorded rectified images; use `P` for
 stereo projection.
