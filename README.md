@@ -48,7 +48,7 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 $\color{#FF0000}{\textsf{Access the dataset here. Link will be available soon.}}$
 
-The following table summarizes date of collection, file size, the duration and traveled distance. File sizes refer to the compressed MCAP bags in decimal GB. Distances are measured along the reference trajectories.
+The table lists each scene’s collection date, compressed `.mcap` bag size (decimal GB), duration, and distance traveled along the reference trajectory.
 <!--
 | Scene | Date of Collection | File Size | Duration [min] | Distance [km] | Velodyne LiDAR | Livox LiDAR | ZED 2i Camera | Xsens IMU | 3× u-blox | Xsens GNSS | 3× RINEX | Sonar | Description |
 |:---|:---|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
