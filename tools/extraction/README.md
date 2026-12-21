@@ -1,21 +1,29 @@
 # Data extraction
 
-Export camera images, LiDAR scans, IMU, and GNSS from *Berlin Waters* bags.
-Run the [tools setup](../../README.md#installation) once. **ROS 2 and an
-intermediate decoded bag are not required**: the extractor reads
-Cloudini-compressed MCAP and standard MCAP/SQLite bags directly.
+Export camera images, LiDAR scans, IMU, and GNSS directly from compressed
+`.mcap` or decompressed `.db3` bags. Cloudini point clouds are decoded
+automatically during extraction.
+
+## Installation
+
+Complete the [tools installation](../../README.md#installation) once.
+`setup.py` installs the extraction dependencies and Cloudini decoder.
+ROS 2 is not required.
 
 ## Extract data
 
 Run from the repository root. Pass the scene directory containing
-`metadata.yaml` and its `.mcap` or `.db3` files:
+`metadata.yaml` and its `.mcap` or `.db3` files, followed by a new output
+directory:
 
 ```bash
 .venv/bin/python tools/extraction/extract.py \
   /path/to/berlin_00 /path/to/berlin_00_extracted
 ```
 
-Select a sensor or an exact topic:
+### Select data
+
+Extract one sensor or an exact topic:
 
 ```bash
 .venv/bin/python tools/extraction/extract.py \
@@ -65,18 +73,17 @@ units. An explicit output path overrides the default directory.
 
 ## Optional: create a standard MCAP bag
 
-Use this only when you need standard `PointCloud2` messages for ROS 2 playback
-or another application:
+For ROS 2 playback or applications that require standard `PointCloud2`
+messages, create a decoded `.mcap` bag:
 
 ```bash
 .venv/bin/python tools/extraction/decode_cloudini.py \
   /path/to/berlin_00 /path/to/decoded/berlin_00
 ```
 
-The Cloudini converter is installed automatically on Linux x86_64 and runs
-without ROS 2 or FUSE. On other platforms, pass
-`--converter /path/to/cloudini_rosbag_converter`. Filenames, topic names, and
-recording times are retained. The source is unchanged; the output directory
-must be new. The output remains MCAP; no DB3 conversion is needed.
+The Cloudini converter is installed automatically on Linux x86_64. On
+other platforms, pass `--converter /path/to/cloudini_rosbag_converter`.
+The output remains `.mcap`, with the same filenames, topics, and recording
+times. Source bags are unchanged; use a new output directory.
 
 Pass `--help` to either script for all options.
