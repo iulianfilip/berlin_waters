@@ -4,13 +4,15 @@ Rerun displays *Berlin Waters* camera images, LiDAR scans, IMU plots, and GNSS
 positions without ROS 2. Complete the [Python setup](../../../README.md#installation)
 and run commands from the repository root.
 
+For Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#decode-cloudini-mcap) first.
+
 ## View a bag directly
 
 ```bash
 .venv/bin/python tools/visualization/rerun/view_bag.py /path/to/berlin_01
 ```
 
-The viewer reads the bag directory containing `metadata.yaml` and `.db3` files.
+The viewer reads the bag directory containing `metadata.yaml` and `.mcap` or `.db3` files.
 It places each LiDAR in its own 3D panel and plots the available camera, IMU,
 and GNSS streams.
 

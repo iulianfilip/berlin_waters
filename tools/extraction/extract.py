@@ -1523,6 +1523,14 @@ def inspect_bag(
         for (topic, message_type), count in connection_counts.items()
     )
     plans = build_topic_plans(connections, selection.selected_topics)
+    if any(
+        plan.selected and plan.message_type == "point_cloud_interfaces/msg/CompressedPointCloud2"
+        for plan in plans
+    ):
+        raise BagInspectionError(
+            "Cloudini-compressed point clouds: decode the bag first with "
+            "tools/extraction/decode_cloudini.py (see the extraction guide)"
+        )
     return BagInspection(
         bag_path,
         plans,

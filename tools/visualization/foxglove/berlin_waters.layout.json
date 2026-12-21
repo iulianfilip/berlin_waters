@@ -237,46 +237,6 @@
       },
       "imageMode": {},
       "foxglovePanelTitle": "Velodyne — green"
-    },
-    "3D!bwoustr": {
-      "layers": {},
-      "cameraState": {
-        "perspective": true,
-        "distance": 35,
-        "phi": 55,
-        "thetaOffset": 135,
-        "targetOffset": [0, 0, 0],
-        "target": [0, 0, 0],
-        "targetOrientation": [0, 0, 0, 1],
-        "fovy": 45,
-        "near": 0.1,
-        "far": 5000
-      },
-      "followMode": "follow-pose",
-      "followTf": "os_sensor",
-      "scene": {},
-      "transforms": {},
-      "topics": {
-        "/ouster/points": {
-          "visible": true,
-          "pointSize": 2,
-          "pointShape": "circle",
-          "decayTime": 0,
-          "colorMode": "flat",
-          "flatColor": "#0066ffff"
-        }
-      },
-      "publish": {
-        "type": "point",
-        "poseTopic": "/move_base_simple/goal",
-        "pointTopic": "/clicked_point",
-        "poseEstimateTopic": "/initialpose",
-        "poseEstimateXDeviation": 0.5,
-        "poseEstimateYDeviation": 0.5,
-        "poseEstimateThetaDeviation": 0.26179939
-      },
-      "imageMode": {},
-      "foxglovePanelTitle": "Ouster — blue"
     }
   },
   "globalVariables": {},
@@ -311,13 +271,8 @@
     "second": {
       "direction": "row",
       "first": "3D!bwlivox",
-      "second": {
-        "direction": "row",
-        "first": "3D!bwvelod",
-        "second": "3D!bwoustr",
-        "splitPercentage": 50
-      },
-      "splitPercentage": 33.3333333333
+      "second": "3D!bwvelod",
+      "splitPercentage": 50
     },
     "splitPercentage": 55
   }

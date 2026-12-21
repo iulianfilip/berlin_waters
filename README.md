@@ -8,9 +8,9 @@
 
 ## Dataset Highlights
 
-- **8 scenes** recorded on Berlin’s inland waterways
+- **8 scenes** covering **19.70 km** on Berlin’s inland waterways
 - **Diverse environments**: urban canals, ports, water locks, bridges, vegetation, and dynamic vessel traffic
-- **Multi-sensor data** from Velodyne, Ouster, and Livox LiDARs, a stereo camera, IMU, and multi-antenna GNSS, stored as **ROS 2 bags** (SQLite3 `.db3` files)
+- **Multi-sensor data** from Velodyne and Livox LiDARs, a stereo camera, IMU, and multi-antenna GNSS, stored as **ROS 2 bags** (MCAP `.mcap` files with Cloudini-compressed point clouds)
 - **Post-processed RTK-GNSS reference trajectories** together with raw GNSS observations in **RINEX format**
 - **2,900** semantically annotated images across **seven classes**: sky, water, vegetation, bridge, vessel, river bank, and other
 
@@ -27,9 +27,7 @@ For questions, collaboration requests, or dataset access inquiries, please conta
 The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m high and is equipped with the following sensors: 
 - **LiDAR 1 (main LiDAR)** (Velodyne VLP32C, 10 Hz, HFOV 360°, VFOV 40°)
   - ROS 2 topic: `/VLP32/velodyne_points`
-- **LiDAR 2** (Ouster OS0-128, 10 Hz, HFOV 360°, VFOV 90°)
-  - ROS 2 topic: `/ouster/points`
-- **LiDAR 3** (Livox Avia, 10 Hz, HFOV 70.4°, VFOV 77.2°)
+- **LiDAR 2** (Livox Avia, 10 Hz, HFOV 70.4°, VFOV 77.2°)
   - ROS 2 topic: `/livox/lidar`
 - **Stereo camera × 1** (StereoLabs ZED 2i, 1920×1080, 10 Hz, with IMU recorded at 400 Hz)
   - ROS 2 topics: `/zed/zed_node/left/image_rect_color/compressed`, `/zed/zed_node/right/image_rect_color/compressed`, `/zed/zed_node/imu/data`
@@ -57,18 +55,18 @@ See the [calibration guide](config/README.md) for coordinate frames and usage.
 
 $\color{#FF0000}{\textsf{Access the dataset here. Link will be available soon.}}$
 
-The following table summarizes date of collection, file size, the duration and traveled distance. File sizes are reported in decimal GB.
+The following table summarizes date of collection, file size, the duration and traveled distance. File sizes refer to the compressed MCAP bags in decimal GB. Distances are measured along the reference trajectories.
 <!--
-| Scene | Date of Collection | File Size | Duration [min] | Distance [km] | Velodyne LiDAR | Ouster LiDAR | Livox LiDAR | ZED 2i Camera | Xsens IMU | 3× u-blox | Xsens GNSS | 3× RINEX | Sonar | Description |
-|:---|:---|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| `berlin_00` | May 22, 2025 | 23.28 GB | 10.3 | 1.42 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, bridge passage, loop closure |
-| `berlin_01` | May 22, 2025 | 37.83 GB | 17.0 | 2.26 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, loop closure, vessel traffic |
-| `berlin_02` | May 22, 2025 | 44.56 GB | 19.7 | 2.67 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port and vegetation-dominated areas, loop closure, bridges |
-| `berlin_03` | May 22, 2025 | 91.36 GB | 21.9 | 3.53 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Vegetation-dominated area, loop closure |
-| `berlin_04` | May 21, 2025 | 77.37 GB | 18.6 | 2.65 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Urban area, bridge passage |
-| `berlin_05` | May 20, 2025 | 120.28 GB | 28.8 | 1.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Water lock entry and exit |
-| `berlin_06` | May 22, 2025 | 19.27 GB | 8.8 | 1.36 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, aggressive maneuvers, loop closure |
-| `berlin_07` | May 22, 2025 | 50.98 GB | 12.3 | 0.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Water lock entry and exit |
+| Scene | Date of Collection | File Size | Duration [min] | Distance [km] | Velodyne LiDAR | Livox LiDAR | ZED 2i Camera | Xsens IMU | 3× u-blox | Xsens GNSS | 3× RINEX | Sonar | Description |
+|:---|:---|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| `berlin_00` | May 22, 2025 | 9.02 GB | 10.3 | 1.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, bridge passage, loop closure |
+| `berlin_01` | May 22, 2025 | 14.33 GB | 17.0 | 2.26 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, loop closure, vessel traffic |
+| `berlin_02` | May 22, 2025 | 17.62 GB | 19.7 | 2.67 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port and vegetation-dominated areas, loop closure, bridges |
+| `berlin_03` | May 22, 2025 | 21.75 GB | 21.9 | 3.53 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Vegetation-dominated area, loop closure |
+| `berlin_04` | May 21, 2025 | 17.44 GB | 18.6 | 2.65 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Urban area, bridge passage |
+| `berlin_05` | May 20, 2025 | 27.78 GB | 28.8 | 1.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Water lock entry and exit |
+| `berlin_06` | May 22, 2025 | 12.33 GB | 12.3 | 0.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Water lock entry and exit |
+| `berlin_07` | May 20, 2025 | 40.26 GB | 43.7 | 5.75 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Large canal and river circuit |
 
 **Legend:** ✓ available; ✗ unavailable.
 
@@ -80,14 +78,14 @@ The following table summarizes date of collection, file size, the duration and t
     <tr><th>Scene</th><th>Date of Collection</th><th>File Size</th><th>Duration [min]</th><th>Distance [km]</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>berlin_00</code></td><td>May 22, 2025</td><td>23.28 GB</td><td>10.3</td><td>1.42</td></tr>
-    <tr><td><code>berlin_01</code></td><td>May 22, 2025</td><td>37.83 GB</td><td>17.0</td><td>2.26</td></tr>
-    <tr><td><code>berlin_02</code></td><td>May 22, 2025</td><td>44.56 GB</td><td>19.7</td><td>2.67</td></tr>
-    <tr><td><code>berlin_03</code></td><td>May 22, 2025</td><td>91.36 GB</td><td>21.9</td><td>3.53</td></tr>
-    <tr><td><code>berlin_04</code></td><td>May 21, 2025</td><td>77.37 GB</td><td>18.6</td><td>2.65</td></tr>
-    <tr><td><code>berlin_05</code></td><td>May 20, 2025</td><td>120.28 GB</td><td>28.8</td><td>1.00</td></tr>
-    <tr><td><code>berlin_06</code></td><td>May 22, 2025</td><td>19.27 GB</td><td>8.8</td><td>1.36</td></tr>
-    <tr><td><code>berlin_07</code></td><td>May 22, 2025</td><td>50.98 GB</td><td>12.3</td><td>0.42</td></tr>
+    <tr><td><code>berlin_00</code></td><td>May 22, 2025</td><td>9.02 GB</td><td>10.3</td><td>1.42</td></tr>
+    <tr><td><code>berlin_01</code></td><td>May 22, 2025</td><td>14.33 GB</td><td>17.0</td><td>2.26</td></tr>
+    <tr><td><code>berlin_02</code></td><td>May 22, 2025</td><td>17.62 GB</td><td>19.7</td><td>2.67</td></tr>
+    <tr><td><code>berlin_03</code></td><td>May 22, 2025</td><td>21.75 GB</td><td>21.9</td><td>3.53</td></tr>
+    <tr><td><code>berlin_04</code></td><td>May 21, 2025</td><td>17.44 GB</td><td>18.6</td><td>2.65</td></tr>
+    <tr><td><code>berlin_05</code></td><td>May 20, 2025</td><td>27.78 GB</td><td>28.8</td><td>1.00</td></tr>
+    <tr><td><code>berlin_06</code></td><td>May 22, 2025</td><td>12.33 GB</td><td>12.3</td><td>0.42</td></tr>
+    <tr><td><code>berlin_07</code></td><td>May 20, 2025</td><td>40.26 GB</td><td>43.7</td><td>5.75</td></tr>
   </tbody>
 </table>
 
@@ -101,13 +99,15 @@ with [Rerun](tools/visualization/rerun/README.md). Use the
 [data extractor](tools/extraction/README.md) to export camera images, LiDAR
 point clouds, and IMU and GNSS data. The linked guides provide examples.
 
+For Cloudini-compressed MCAP bags, [decode the point clouds](tools/extraction/README.md#decode-cloudini-mcap) before using the extractor, Rerun, or ROS 2 playback.
+
 ### Installation
 
 Install Git, clone the repository, and run commands from its root directory:
 
 ```bash
 sudo apt install git
-git clone https://github.com/iulianfilip/berlin_waters.git
+git clone https://github.com/DLR-KN/BerlinWaters.git berlin_waters
 cd berlin_waters
 ```
 
@@ -127,7 +127,7 @@ python3 -m venv .venv
 ```
 
 Use `.venv/bin/python` for Rerun and extraction. Pass the scene's bag directory
-containing `metadata.yaml` and `.db3` files. See the [tools overview](tools/README.md)
+containing `metadata.yaml` and `.mcap` or `.db3` files. See the [tools overview](tools/README.md)
 for all scripts.
 
 ## Scene Details
@@ -138,7 +138,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_00`
 
-**Note:** This scene covers a port area with a bridge passing and a clear loop-closure opportunity. Ouster LiDAR data is unavailable.
+**Note:** This scene covers a port area with a bridge passing and a clear loop-closure opportunity.
 
 <p align="center">
   <img src="figures/berlin_00_path.png"
@@ -154,7 +154,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_01`
 
-**Note:** This scene covers a port area with a loop-closure opportunity. Ouster LiDAR data is unavailable.
+**Note:** This scene covers a port area with a loop-closure opportunity.
 
 <p align="center">
   <img src="figures/berlin_01_path.png"
@@ -170,7 +170,7 @@ Trajectories use the LLA ground truth and are shown on north-up aerial imagery. 
 
 #### `berlin_02`
 
-**Note:** This scene covers port and vegetation-dominated areas with a loop-closure opportunity, bridge passings, and vessel encounters. Ouster LiDAR data is unavailable.
+**Note:** This scene covers port and vegetation-dominated areas with a loop-closure opportunity, bridge passings, and vessel encounters.
 
 <p align="center">
   <img src="figures/berlin_02_path.png"

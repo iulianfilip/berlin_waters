@@ -201,6 +201,14 @@ def gnss_name(topic: str) -> str:
 
 def build_view_plan(reader: Any) -> BagViewPlan:
     """Select directly visualizable connections from an open bag reader."""
+    if any(
+        c.msgtype == "point_cloud_interfaces/msg/CompressedPointCloud2"
+        for c in reader.connections
+    ):
+        raise ViewerError(
+            "Cloudini-compressed point clouds: decode the bag first with "
+            "tools/extraction/decode_cloudini.py (see the extraction guide)"
+        )
     selected = []
     camera_entities = set()
     lidar_entities = set()

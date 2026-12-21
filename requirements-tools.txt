@@ -1,5 +1,5 @@
 # Dependencies for the optional Berlin Waters extraction and visualization tools.
 numpy
 PyYAML
-rosbags
+rosbags>=0.11.5,<0.12
 rerun-sdk>=0.38,<0.39

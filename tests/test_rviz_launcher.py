@@ -108,14 +108,14 @@ class EnvironmentAndConfigTests(unittest.TestCase):
         self.assertEqual(
             {transform.child_frame for transform in transforms},
             {
-                "velodyne_VLP32", "livox_frame", "os_sensor", "zed_imu_link",
+                "velodyne_VLP32", "livox_frame", "zed_imu_link",
                 "zed_left_camera_optical_frame", "zed_right_camera_optical_frame",
             },
         )
         self.assertEqual(displays["Velodyne"]["Color"], "0; 255; 0")
         self.assertEqual(displays["Livox"]["Color"], "255; 0; 0")
-        self.assertEqual(displays["Ouster"]["Color"], "0; 0; 255")
-        for name in ("Velodyne", "Livox", "Ouster"):
+        self.assertNotIn("Ouster", displays)
+        for name in ("Velodyne", "Livox"):
             self.assertEqual(displays[name]["Topic"]["Depth"], 1)
             self.assertEqual(displays[name]["Topic"]["Filter size"], 1)
             self.assertFalse(displays[name]["Selectable"])

@@ -7,7 +7,6 @@ Panels:
         - /TF1
         - /Velodyne1
         - /Livox1
-        - /Ouster1
       Splitter Ratio: 0.55
     Tree Height: 640
   - Class: rviz_common/Selection
@@ -108,34 +107,6 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Best Effort
         Value: /livox/lidar
-      Use Fixed Frame: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz_default_plugins/PointCloud2
-      Color: 0; 0; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Name: Ouster
-      Position Transformer: XYZ
-      Selectable: false
-      Size (Pixels): 2
-      Size (m): 0.02
-      Style: Flat Squares
-      Topic:
-        Depth: 1
-        Durability Policy: Volatile
-        Filter size: 1
-        History Policy: Keep Last
-        Reliability Policy: Best Effort
-        Value: /ouster/points
       Use Fixed Frame: true
       Value: true
     - Class: rviz_default_plugins/Image

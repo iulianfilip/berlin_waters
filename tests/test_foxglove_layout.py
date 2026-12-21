@@ -72,7 +72,6 @@ class FoxgloveLayoutTests(unittest.TestCase):
                 "velodyne_VLP32",
                 "#00ff00ff",
             ),
-            "3D!bwoustr": ("/ouster/points", "os_sensor", "#0066ffff"),
         }
         for panel_id, (topic, frame, color) in expected.items():
             panel = self.config[panel_id]

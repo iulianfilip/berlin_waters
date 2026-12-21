@@ -11,10 +11,6 @@ transforms:
     translation: [0.1848, 0.0, 0.0056]
     rotation_rpy: [0.0, 0.0, 0.0]
   - parent_frame: imu_link
-    child_frame: os_sensor
-    translation: [0.0, 0.0, 0.3230]
-    rotation_rpy: [0.0, 0.0, 0.0]
-  - parent_frame: imu_link
     child_frame: zed_imu_link
     translation: [0.1670, 0.0, 0.1062]
     rotation_rpy: [0.0, 0.0, 0.0]
