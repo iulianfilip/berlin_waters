@@ -4,7 +4,7 @@ Foxglove displays *Berlin Waters* ROS 2 bag playback through a local
 `foxglove_bridge`. The supplied [layout](berlin_waters.layout.json) includes
 stereo cameras, LiDARs, IMU plots, and GNSS positions.
 
-For ROS 2 playback of Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#optional-create-a-standard-mcap-bag) first.
+For ROS 2 playback of Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#optional-decode-to-a-standard-db3-bag) first.
 
 ## Requirements
 

@@ -24,7 +24,7 @@ the required packages and bag preparation.
 | View a bag or extracted data without ROS 2 | [Rerun](visualization/rerun/README.md) |
 | View a bag using ROS 2 | [RViz](visualization/ros2/README.md) or [Foxglove](visualization/foxglove/README.md) |
 | Change the sensor tracked by ground truth | [GT frame conversion](ground_truth/README.md) |
-| Create a standard MCAP bag for ROS 2 playback | [Bag decoding](extraction/README.md#optional-create-a-standard-mcap-bag) |
+| Decode a compressed bag to `.db3` for ROS 2 playback | [Bag decoding](extraction/README.md#optional-decode-to-a-standard-db3-bag) |
 
 The extractor and Rerun read **Cloudini-compressed MCAP directly**. Pass the
 scene directory containing `metadata.yaml` and `.mcap` files. SQLite `.db3`

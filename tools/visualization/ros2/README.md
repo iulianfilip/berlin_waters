@@ -15,7 +15,7 @@ sudo apt install ros-humble-rosbag2 ros-humble-rosbag2-storage-mcap \
   ros-humble-compressed-image-transport python3-yaml
 ```
 
-For ROS 2 playback of Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#optional-create-a-standard-mcap-bag) first.
+For ROS 2 playback of Cloudini-compressed bags, [decode the point clouds](../../extraction/README.md#optional-decode-to-a-standard-db3-bag) first.
 
 ## Start the viewer
 

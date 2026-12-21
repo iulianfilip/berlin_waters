@@ -109,7 +109,7 @@ class ConverterIntegrationTests(unittest.TestCase):
             self.assertTrue(inspect_bag(compressed, requested_topics=["/xsens/imu/data"]).topics)
             with Reader(compressed) as reader:
                 self.assertEqual(len(build_view_plan(reader).lidar_entities), 2)
-            decoded = decode_bag(compressed, root / "decoded", CONVERTER)
+            decoded = decode_bag(compressed, root / "decoded", CONVERTER, storage="mcap")
             self.assertEqual(source_hashes, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in compressed.iterdir()})
             self.assertEqual({p.name for p in decoded.iterdir()}, {"raw.mcap", "metadata.yaml"})
             with Reader(raw) as a, Reader(decoded) as b:
@@ -132,11 +132,11 @@ class ConverterIntegrationTests(unittest.TestCase):
             self.assertEqual(inspection.message_count, 4)
             with Reader(decoded) as reader:self.assertEqual(len(build_view_plan(reader).lidar_entities),2)
             with self.assertRaisesRegex(DecodeError, "already exists"):
-                decode_bag(compressed, decoded, CONVERTER)
+                decode_bag(compressed, decoded, CONVERTER, storage="mcap")
             failed_output = root / "failed"
             with patch("tools.extraction.decode_cloudini.subprocess.run", side_effect=subprocess.CalledProcessError(1, "converter")):
                 with self.assertRaises(subprocess.CalledProcessError):
-                    decode_bag(compressed, failed_output, CONVERTER)
+                    decode_bag(compressed, failed_output, CONVERTER, storage="mcap")
             self.assertFalse(failed_output.exists())
             self.assertFalse(list(root.glob(".failed_decode_*")))
             # A split bag may have a part containing only non-cloud messages.
@@ -154,7 +154,7 @@ class ConverterIntegrationTests(unittest.TestCase):
             info["message_count"] += 1
             info["duration"]["nanoseconds"] = 400000000
             (compressed / "metadata.yaml").write_text(yaml.safe_dump(meta))
-            multi = decode_bag(compressed, root / "multipart", CONVERTER)
+            multi = decode_bag(compressed, root / "multipart", CONVERTER, storage="mcap")
             self.assertEqual((multi / "plain.mcap").read_bytes(), (plain / "plain.mcap").read_bytes())
             self.assertEqual(inspect_bag(multi).message_count, 5)
 

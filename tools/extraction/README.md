@@ -71,19 +71,20 @@ Time is Unix bag time in seconds; acceleration is in m/s² and angular velocity
 in rad/s. The information file lists the bag start/finish timestamps and column
 units. An explicit output path overrides the default directory.
 
-## Optional: create a standard MCAP bag
+## Optional: decode to a standard .db3 bag
 
 For ROS 2 playback or applications that require standard `PointCloud2`
-messages, create a decoded `.mcap` bag:
+messages, decode the compressed `.mcap` bag to standard `.db3` storage:
 
 ```bash
 .venv/bin/python tools/extraction/decode_cloudini.py \
   /path/to/berlin_00 /path/to/decoded/berlin_00
 ```
 
-The Cloudini converter is installed automatically on Linux x86_64. On
-other platforms, pass `--converter /path/to/cloudini_rosbag_converter`.
-The output remains `.mcap`, with the same filenames, topics, and recording
-times. Source bags are unchanged; use a new output directory.
+This writes `berlin_00.db3` and `metadata.yaml`, using the Cloudini decoder
+installed by `setup.py`. Topics, timestamps, and non-LiDAR message data are
+retained. Source bags are unchanged; use a new output directory.
+
+For standard `.mcap` output instead, add `--storage mcap`.
 
 Pass `--help` to either script for all options.
