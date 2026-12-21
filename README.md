@@ -10,7 +10,7 @@
 
 - **8 scenes** covering **19.70 km** on Berlin’s inland waterways
 - **Diverse environments**: urban canals, ports, water locks, bridges, vegetation, and dynamic vessel traffic
-- **Multi-sensor data** from Velodyne and Livox LiDARs, a stereo camera, IMU, and multi-antenna GNSS, stored as **ROS 2 bags** (MCAP `.mcap` files with Cloudini-compressed point clouds)
+- **Multi-sensor data** from Velodyne and Livox LiDARs, a stereo camera, IMU, and multi-antenna GNSS, stored as **ROS 2 bags**
 - **Post-processed RTK-GNSS reference trajectories** together with raw GNSS observations in **RINEX format**
 - **2,900** semantically annotated images across **seven classes**: sky, water, vegetation, bridge, vessel, river bank, and other
 
