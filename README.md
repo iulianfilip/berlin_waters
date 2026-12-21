@@ -100,7 +100,7 @@ Setup creates `.venv` and installs all dependencies for **extraction, Rerun visu
 ### Available Tools
 
 - **Extract data:** export images, LiDAR scans, IMU, and GNSS directly from compressed `.mcap` or decompressed `.db3` bags with the [extractor](tools/extraction/README.md).
-- **Visualize:** use [Rerun](tools/visualization/rerun/README.md) without ROS 2, or the supplied [RViz](tools/visualization/ros2/README.md) and [Foxglove](tools/visualization/foxglove/README.md) layouts.
+- **Visualize:** use the [Rerun viewer](tools/visualization/rerun/README.md) without ROS 2, or follow the [RViz guide](tools/visualization/ros2/README.md) or [Foxglove guide](tools/visualization/foxglove/README.md) for ROS 2 bag playback.
 - **Convert GT:** generate a trajectory for any calibrated sensor frame with the [GT conversion tool](tools/ground_truth/README.md).
 
 See the [tools overview](tools/README.md) for commands. RViz and Foxglove require a separate ROS 2 installation; their guides list the required packages and bag preparation.
