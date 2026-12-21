@@ -46,7 +46,7 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 ## Sensor Calibration
 
-All scenes share the same [sensor extrinsics and GNSS offsets](config/extrinsics.yaml) and [stereo camera intrinsics](config/camera_intrinsics.yaml). The Xsens IMU defines the body frame. See the [calibration guide](config/README.md) for details.
+All scenes share the same [sensor extrinsics](config/extrinsics.yaml) and [stereo camera intrinsics](config/camera_intrinsics.yaml). GT tracks the body frame, defined by the Xsens IMU. To convert GT to another sensor frame, see the [GT conversion guide](tools/ground_truth/README.md).
 
 ## Scene Overview
 
