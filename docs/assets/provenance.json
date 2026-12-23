@@ -1,0 +1,212 @@
+{
+  "content_source": "README.md",
+  "readme_sha256": "d8818e9ab2c1d3606cece396c3b114db1a7d7502482dd10c15cb9cac4f7e626d",
+  "assets": [
+    {
+      "source": "figures/DatasetOverview.png",
+      "source_sha256": "eaf9bb4c3db9e8d38b0b3babd10080e4b3a63bab470ed0ffb4bc0b8db8ae01a1",
+      "asset": "assets/overview.webp",
+      "width": 1800,
+      "height": 652
+    },
+    {
+      "source": "figures/AuroraSetup_1.png",
+      "source_sha256": "653b7f55e5cc8f0dd82d058059f60286b7540f19f49037b04ff28cd7bb824d41",
+      "asset": "assets/aurora.webp",
+      "width": 1500,
+      "height": 899
+    },
+    {
+      "source": "figures/berlin_00_path.png",
+      "source_sha256": "6c82910da50e51e87742ee6c75d0bec1189bc685721f918b866cb82955cd177c",
+      "asset": "assets/berlin_00_map.webp",
+      "width": 800,
+      "height": 451
+    },
+    {
+      "source": "figures/berlin_00_gif.gif",
+      "source_sha256": "453ea7cfe09e9fcb375359847630bf93d07974301014ac79319c10c86ecd8404",
+      "asset": "assets/berlin_00_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_00_gif.gif",
+      "source_sha256": "453ea7cfe09e9fcb375359847630bf93d07974301014ac79319c10c86ecd8404",
+      "asset": "assets/berlin_00_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 63,
+      "duration_ms": 5900
+    },
+    {
+      "source": "figures/berlin_01_path.png",
+      "source_sha256": "7f69883f660f370ee6f977958301123a5f805d45b48dbc15b35385d282b66a58",
+      "asset": "assets/berlin_01_map.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "source": "figures/berlin_01_gif.gif",
+      "source_sha256": "6353b3add72fab0c14d1867d6a053c7b637634fee1ec23a78f7ad22a3bae61e2",
+      "asset": "assets/berlin_01_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_01_gif.gif",
+      "source_sha256": "6353b3add72fab0c14d1867d6a053c7b637634fee1ec23a78f7ad22a3bae61e2",
+      "asset": "assets/berlin_01_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 103,
+      "duration_ms": 9600
+    },
+    {
+      "source": "figures/berlin_02_path.png",
+      "source_sha256": "b6ca2a65463d37b9c2bc5a692c6562bfbb43f53c432eab5a118f98e90ba10206",
+      "asset": "assets/berlin_02_map.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "source": "figures/berlin_02_gif.gif",
+      "source_sha256": "2fae22896514deb5a69d8b49b4346d779ef382df079053605d542e326b974753",
+      "asset": "assets/berlin_02_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_02_gif.gif",
+      "source_sha256": "2fae22896514deb5a69d8b49b4346d779ef382df079053605d542e326b974753",
+      "asset": "assets/berlin_02_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 118,
+      "duration_ms": 11300
+    },
+    {
+      "source": "figures/berlin_03_path.png",
+      "source_sha256": "9a187498ac5f23625e4ece325ddd7cb8c7a1f677cc90bc164117a32245c8501c",
+      "asset": "assets/berlin_03_map.webp",
+      "width": 800,
+      "height": 451
+    },
+    {
+      "source": "figures/berlin_03_gif.gif",
+      "source_sha256": "45e6338f03641750d0207d8cf74476a0b78b62d8d3356209695aad039e61cc63",
+      "asset": "assets/berlin_03_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_03_gif.gif",
+      "source_sha256": "45e6338f03641750d0207d8cf74476a0b78b62d8d3356209695aad039e61cc63",
+      "asset": "assets/berlin_03_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 132,
+      "duration_ms": 13200
+    },
+    {
+      "source": "figures/berlin_04_path.png",
+      "source_sha256": "f87c7e540e57414f866607444669ce80e60d5b1e8a434b8c17601935bcd04c7e",
+      "asset": "assets/berlin_04_map.webp",
+      "width": 800,
+      "height": 451
+    },
+    {
+      "source": "figures/berlin_04_gif.gif",
+      "source_sha256": "fa9dc7f1ec88c2f089a8ec7fc9441b096ebd5b64346eabc9cb869fae3c309cc3",
+      "asset": "assets/berlin_04_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_04_gif.gif",
+      "source_sha256": "fa9dc7f1ec88c2f089a8ec7fc9441b096ebd5b64346eabc9cb869fae3c309cc3",
+      "asset": "assets/berlin_04_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 112,
+      "duration_ms": 11200
+    },
+    {
+      "source": "figures/berlin_05_path.png",
+      "source_sha256": "0ef6cb11ef56c835c0c1eebd4b5da0fdb6d1e32b32b0a53475acbf865fa7722f",
+      "asset": "assets/berlin_05_map.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "source": "figures/berlin_05_gif.gif",
+      "source_sha256": "3dcd818d7b9bca56be5c80e214d3911ab964c5092c9458cac95869ad56a6430b",
+      "asset": "assets/berlin_05_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_05_gif.gif",
+      "source_sha256": "3dcd818d7b9bca56be5c80e214d3911ab964c5092c9458cac95869ad56a6430b",
+      "asset": "assets/berlin_05_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 173,
+      "duration_ms": 16900
+    },
+    {
+      "source": "figures/berlin_06_path.png",
+      "source_sha256": "7eed64ce10b15fa36ae153e4ba9c793c7248607b71ecb8c489f1f94f7197ab3b",
+      "asset": "assets/berlin_06_map.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "source": "figures/berlin_06_gif.gif",
+      "source_sha256": "e4277151802462840cd9afe63c3825ee68097da4b75636af8300f94538b02f2e",
+      "asset": "assets/berlin_06_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_06_gif.gif",
+      "source_sha256": "e4277151802462840cd9afe63c3825ee68097da4b75636af8300f94538b02f2e",
+      "asset": "assets/berlin_06_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 74,
+      "duration_ms": 7400
+    },
+    {
+      "source": "figures/berlin_07_path.png",
+      "source_sha256": "75a699ac3ee9459c6a70d7e8906832503150a9e7afafb81a33b9625f72436997",
+      "asset": "assets/berlin_07_map.webp",
+      "width": 800,
+      "height": 450
+    },
+    {
+      "source": "figures/berlin_07_gif.gif",
+      "source_sha256": "a87d9694b5f7453417c07471b65ca9a819c70d7ea0392d0c39bb5888d95c439d",
+      "asset": "assets/berlin_07_preview.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 1
+    },
+    {
+      "source": "figures/berlin_07_gif.gif",
+      "source_sha256": "a87d9694b5f7453417c07471b65ca9a819c70d7ea0392d0c39bb5888d95c439d",
+      "asset": "assets/berlin_07_animated.webp",
+      "width": 400,
+      "height": 225,
+      "frames": 264,
+      "duration_ms": 26400
+    }
+  ]
+}
