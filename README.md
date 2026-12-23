@@ -1,6 +1,6 @@
 # *Berlin Waters*: An Inland Waterway Dataset for Multi-Sensor SLAM and Semantic Segmentation
 
-**[Dataset website](https://iulianfilip.github.io/berlin_waters/)**
+**[Dataset website](https://iulianfilip.github.io/berlin_waters/)** · [License](LICENSE)
 
 ![Overview image](figures/DatasetOverview.png)
 
