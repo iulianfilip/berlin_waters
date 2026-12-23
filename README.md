@@ -75,4 +75,18 @@ See the [tools overview](tools/README.md) for commands. RViz and Foxglove requir
 
 All scenes share the same [sensor extrinsics](config/extrinsics.yaml) and [stereo camera intrinsics](config/camera_intrinsics.yaml). GT tracks the body frame, defined by the Xsens IMU. To convert GT to another sensor frame, see the [GT conversion guide](tools/ground_truth/README.md).
 
-See the [dataset website](https://iulianfilip.github.io/berlin_waters/#scenes) for scene details and [benchmark results](https://iulianfilip.github.io/berlin_waters/benchmarks.html).
+See the [dataset website](https://iulianfilip.github.io/berlin_waters/#scenes) for scene details.
+
+## Benchmarks
+
+- [SLAM](https://iulianfilip.github.io/berlin_waters/benchmarks.html#slam): LiDAR and stereo-camera trajectory results.
+- [Segmentation](https://iulianfilip.github.io/berlin_waters/benchmarks.html#segmentation): Training parameters, learning curves, test metrics, and qualitative results.
+- [GNSS](https://iulianfilip.github.io/berlin_waters/benchmarks.html#gnss): SPP, PPP float, and PPP-HAS results.
+
+## Acknowledgements
+
+We thank all our colleagues who contributed during data collection campaign and for preparation of this dataset.
+
+## License
+
+This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License and is provided for non-commercial but academic use. If you are interested in using this dataset for commercial purposes, please contact us.
