@@ -77,12 +77,6 @@ All scenes share the same [sensor extrinsics](config/extrinsics.yaml) and [stere
 
 See the [dataset website](https://iulianfilip.github.io/berlin_waters/#scenes) for scene details.
 
-## Benchmarks
-
-- [SLAM](https://iulianfilip.github.io/berlin_waters/benchmarks.html#slam): LiDAR and stereo-camera trajectory results.
-- [Segmentation](https://iulianfilip.github.io/berlin_waters/benchmarks.html#segmentation): Training parameters, learning curves, test metrics, and qualitative results.
-- [GNSS](https://iulianfilip.github.io/berlin_waters/benchmarks.html#gnss): SPP, PPP float, and PPP-HAS results.
-
 ## Acknowledgements
 
 We thank all our colleagues who contributed during data collection campaign and for preparation of this dataset.
