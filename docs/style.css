@@ -758,3 +758,14 @@ h2 {
   .scene-table thead th:nth-last-child(-n+2) { display:none; }
   .scene-table tbody th { width:108px; }
 }
+
+/* Personal public trial notice. */
+.trial-notice {
+  background:#fff7df;
+  border-bottom:1px solid #e8d69d;
+  padding:15px 0;
+  color:#654c0b;
+  text-align:center;
+}
+.trial-notice strong { font-size:16px; }
+.trial-notice p { margin-top:2px; font-size:14px; }

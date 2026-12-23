@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Waters — An Inland Waterway Dataset</title>
+  <title>Berlin Waters — Trial website</title>
   <meta name="description" content="Explore Berlin Waters: eight inland waterway scenes with LiDAR, stereo images, IMU, GNSS, reference trajectories, and semantic annotations.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Berlin Waters Dataset">
   <meta property="og:description" content="Multi-sensor recordings from Berlin’s inland waterways for SLAM, perception, and semantic understanding.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://dlr-kn.github.io/BerlinWaters/assets/overview.webp">
-  <meta property="og:url" content="https://dlr-kn.github.io/BerlinWaters/">
+  <meta property="og:image" content="https://iulianfilip.github.io/berlin_waters/assets/overview.webp">
+  <meta property="og:url" content="https://iulianfilip.github.io/berlin_waters/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -20,16 +20,17 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="wordmark" href="#overview">Berlin <span>Waters</span></a>
-      <div class="nav-links"><a href="#sensors">Sensors</a><a href="#scenes">Scenes</a><a href="#access">Get the data</a><a href="https://github.com/DLR-KN/BerlinWaters">GitHub</a></div>
+      <div class="nav-links"><a href="#sensors">Sensors</a><a href="#scenes">Scenes</a><a href="#access">Get the data</a><a href="https://github.com/iulianfilip/berlin_waters">GitHub</a></div>
     </nav>
   </header>
+  <aside class="trial-notice" aria-label="Website status"><div class="wrap"><strong>Under construction · Trial website</strong><p>Content and download links are being prepared.</p></div></aside>
   <main id="main">
     <section class="hero wrap" id="overview" aria-labelledby="title">
       <p class="eyebrow">Berlin, Germany · Inland waterways</p>
       <h1 id="title">Berlin <span>Waters</span></h1>
       <p class="subtitle">An inland waterway dataset</p>
       <p class="intro">Multi-sensor recordings from urban canals, vegetated waterways, and water locks.<br class="desktop-break"> For research in SLAM, perception, and semantic understanding.</p>
-      <div class="actions"><a class="button primary" href="#scenes">Explore the scenes</a><a class="button" href="https://github.com/DLR-KN/BerlinWaters">Dataset repository</a></div>
+      <div class="actions"><a class="button primary" href="#scenes">Explore the scenes</a><a class="button" href="https://github.com/iulianfilip/berlin_waters">Dataset repository</a></div>
       <figure class="overview-figure"><img src="assets/overview.webp" alt="Berlin Waters overview showing AURORA, urban canals, bridges, vessels, a water lock, semantic labels, and LiDAR scans" width="1800" height="652" fetchpriority="high"><figcaption>One dataset, from open waterways to confined water locks.</figcaption></figure>
       <dl class="statistics" aria-label="Dataset at a glance"><div><dt>8</dt><dd>recorded scenes</dd></div><div><dt>19.70 <span>km</span></dt><dd>reference trajectories</dd></div><div><dt>2,900</dt><dd>annotated images</dd></div><div><dt>7</dt><dd>semantic classes</dd></div></dl>
       <p class="overview-note">ROS 2 bags pair LiDAR, stereo images, IMU, and multi-antenna GNSS with post-processed RTK-GNSS reference trajectories and raw GNSS observations in RINEX format.</p>
@@ -45,7 +46,7 @@
           <div><dt>GNSS</dt><dd>u-blox receivers and geodetic antennas<br><span>GNSS fixes, reference trajectories, and RINEX observations</span></dd></div>
         </dl><p class="small-note">Ouster OS0-128 recordings are available on request and are not included by default.</p></div>
       </div>
-      <p class="calibration-note">All scenes share the same <a href="https://github.com/DLR-KN/BerlinWaters/blob/main/config/extrinsics.yaml">sensor extrinsics</a> and <a href="https://github.com/DLR-KN/BerlinWaters/blob/main/config/camera_intrinsics.yaml">stereo intrinsics</a>. Ground truth tracks the Xsens body frame; the <a href="https://github.com/DLR-KN/BerlinWaters/blob/main/tools/ground_truth/README.md">GT conversion guide</a> explains how to track another calibrated sensor.</p>
+      <p class="calibration-note">All scenes share the same <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/extrinsics.yaml">sensor extrinsics</a> and <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/camera_intrinsics.yaml">stereo intrinsics</a>. Ground truth tracks the Xsens body frame; the <a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/ground_truth/README.md">GT conversion guide</a> explains how to track another calibrated sensor.</p>
     </div></section>
     <section class="section wrap" id="scenes" aria-labelledby="scenes-title">
       <div class="section-heading"><p class="eyebrow">Explore the dataset</p><h2 id="scenes-title">Eight scenes on the water</h2><p>Port areas, bridges, vessel encounters, vegetation, and water locks. Select a scene to see its route and camera preview.</p></div>
@@ -97,12 +98,12 @@
               <td>43.7</td><td>5.75</td>
             </tr>
       </tbody></table></div>
-      <p class="small-note">Distances follow the reference trajectories. Full collection dates, file sizes, and scene details are in the <a href="https://github.com/DLR-KN/BerlinWaters#scene-overview">dataset repository</a>.</p>
-      <noscript><p>All eight scenes are listed above. Enable JavaScript to switch the map and preview, or visit the <a href="https://github.com/DLR-KN/BerlinWaters#scene-details">scene gallery in the repository</a>.</p></noscript>
+      <p class="small-note">Distances follow the reference trajectories. Full collection dates, file sizes, and scene details are in the <a href="https://github.com/iulianfilip/berlin_waters#scene-overview">dataset repository</a>.</p>
+      <noscript><p>All eight scenes are listed above. Enable JavaScript to switch the map and preview, or visit the <a href="https://github.com/iulianfilip/berlin_waters#scene-details">scene gallery in the repository</a>.</p></noscript>
     </section>
     <section class="section tinted" id="access" aria-labelledby="access-title"><div class="wrap access-layout">
-      <div><p class="eyebrow">Start working with the data</p><h2 id="access-title">Data and resources</h2><p>Download links will be added with the public dataset release. For access inquiries, contact <a href="mailto:iulian.filip@dlr.de">iulian.filip@dlr.de</a>.</p><div class="actions left"><a class="button primary" href="https://github.com/DLR-KN/BerlinWaters">View the repository</a><a class="button" href="mailto:iulian.filip@dlr.de?subject=Berlin%20Waters%20dataset%20access">Contact the team</a></div></div>
-      <dl class="resource-list"><div><dt><a href="https://github.com/DLR-KN/BerlinWaters/blob/main/tools/extraction/README.md">Extract data</a></dt><dd>Export images, point clouds, IMU, and GNSS from .mcap or decompressed .db3 bags.</dd></div><div><dt><a href="https://github.com/DLR-KN/BerlinWaters/blob/main/tools/visualization/README.md">Visualize recordings</a></dt><dd>Use Rerun, RViz, or Foxglove to inspect the scenes.</dd></div><div><dt><a href="https://github.com/DLR-KN/BerlinWaters/blob/main/config/README.md">Sensor calibration</a></dt><dd>Find calibration files, frame conventions, and ground-truth conversion guidance.</dd></div></dl>
+      <div><p class="eyebrow">Start working with the data</p><h2 id="access-title">Data and resources</h2><p>Download links will be added with the public dataset release. For access inquiries, contact <a href="mailto:iulian.filip@dlr.de">iulian.filip@dlr.de</a>.</p><div class="actions left"><a class="button primary" href="https://github.com/iulianfilip/berlin_waters">View the repository</a><a class="button" href="mailto:iulian.filip@dlr.de?subject=Berlin%20Waters%20dataset%20access">Contact the team</a></div></div>
+      <dl class="resource-list"><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/extraction/README.md">Extract data</a></dt><dd>Export images, point clouds, IMU, and GNSS from .mcap or decompressed .db3 bags.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/visualization/README.md">Visualize recordings</a></dt><dd>Use Rerun, RViz, or Foxglove to inspect the scenes.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/README.md">Sensor calibration</a></dt><dd>Find calibration files, frame conventions, and ground-truth conversion guidance.</dd></div></dl>
     </div></section>
   </main>
   <footer class="footer wrap"><div><a class="wordmark" href="#overview">Berlin <span>Waters</span></a><p>DLR · Institute of Communications and Navigation</p></div><div><p>Dataset license: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p><p>Citation information will be added with the publication.</p></div></footer>
