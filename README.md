@@ -46,44 +46,6 @@ The data-collection platform "Aurora" measures 6.5 m long × 2.6 m wide × 2.8 m
 
 ![Sensor setup, additional view](figures/AuroraSetup_2.png)
 
-## Scene Overview
-
-$\color{#FF0000}{\textsf{Access the dataset here. Link will be available soon.}}$
-
-The table lists each scene’s collection date, compressed `.mcap` bag size, duration, and distance traveled along the reference trajectory.
-<!--
-| Scene | Date of Collection | File Size | Duration [min] | Distance [km] | Velodyne LiDAR | Livox LiDAR | ZED 2i Camera | Xsens IMU | 3× u-blox | Xsens GNSS | 3× RINEX | Sonar | Description |
-|:---|:---|:---|---:|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| `berlin_00` | May 22, 2025 | 9.02 GB | 10.3 | 1.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, bridge passage, scene revisiting |
-| `berlin_01` | May 22, 2025 | 14.33 GB | 17.0 | 2.26 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port area, scene revisiting, vessel traffic |
-| `berlin_02` | May 22, 2025 | 17.62 GB | 19.7 | 2.67 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Port and vegetation-dominated areas, scene revisiting, bridges |
-| `berlin_03` | May 22, 2025 | 21.75 GB | 21.9 | 3.53 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Vegetation-dominated area, scene revisiting |
-| `berlin_04` | May 21, 2025 | 17.44 GB | 18.6 | 2.65 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Urban area, bridge passage |
-| `berlin_05` | May 20, 2025 | 27.78 GB | 28.8 | 1.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | Water lock entry and exit |
-| `berlin_06` | May 22, 2025 | 12.33 GB | 12.3 | 0.42 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Water lock entry and exit |
-| `berlin_07` | May 20, 2025 | 40.26 GB | 43.7 | 5.75 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Large canal and river circuit |
-
-**Legend:** ✓ available; ✗ unavailable.
-
--->
-
-<!-- Scene summary table -->
-<table>
-  <thead>
-    <tr><th>Scene</th><th>Date of Collection</th><th>File Size</th><th>Duration [min]</th><th>Distance [km]</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>berlin_00</code></td><td>May 22, 2025</td><td>9.02 GB</td><td>10.3</td><td>1.42</td></tr>
-    <tr><td><code>berlin_01</code></td><td>May 22, 2025</td><td>14.33 GB</td><td>17.0</td><td>2.26</td></tr>
-    <tr><td><code>berlin_02</code></td><td>May 22, 2025</td><td>17.62 GB</td><td>19.7</td><td>2.67</td></tr>
-    <tr><td><code>berlin_03</code></td><td>May 22, 2025</td><td>21.75 GB</td><td>21.9</td><td>3.53</td></tr>
-    <tr><td><code>berlin_04</code></td><td>May 21, 2025</td><td>17.44 GB</td><td>18.6</td><td>2.65</td></tr>
-    <tr><td><code>berlin_05</code></td><td>May 20, 2025</td><td>27.78 GB</td><td>28.8</td><td>1.00</td></tr>
-    <tr><td><code>berlin_06</code></td><td>May 22, 2025</td><td>12.33 GB</td><td>12.3</td><td>0.42</td></tr>
-    <tr><td><code>berlin_07</code></td><td>May 20, 2025</td><td>40.26 GB</td><td>43.7</td><td>5.75</td></tr>
-  </tbody>
-</table>
-
 ## Tools
 
 ### Installation
