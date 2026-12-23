@@ -8,16 +8,16 @@ We benchmark **DeepLabV3+** and **U-Net++** with ResNet50 encoders, and **SegFor
 
 Loss and pixel accuracy over 50 epochs.
 
-[![Training and validation loss and pixel accuracy for DeepLabV3+, U-Net++, and SegFormer-B0](../figures/segmentation_training_curves.png)](../figures/segmentation_training_curves.pdf)
+[![Training and validation loss and pixel accuracy for DeepLabV3+, U-Net++, and SegFormer-B0](../../assets/benchmarks/segmentation_training_curves.png)](../../assets/benchmarks/segmentation_training_curves.pdf)
 
 ## Test Image Metrics
 
 Pixel accuracy, mean pixel accuracy, mean intersection over union, and mean Dice coefficient for selected test images.
 
-[![Pixel accuracy, mean pixel accuracy, mean IoU, and mean Dice coefficient for selected test images](../figures/segmentation_test_metrics.png)](../figures/segmentation_test_metrics.pdf)
+[![Pixel accuracy, mean pixel accuracy, mean IoU, and mean Dice coefficient for selected test images](../../assets/benchmarks/segmentation_test_metrics.png)](../../assets/benchmarks/segmentation_test_metrics.pdf)
 
 ## Qualitative Results
 
 Columns show the resized input, ground truth, and predictions from DeepLabV3+, U-Net++, and SegFormer-B0.
 
-[![Qualitative semantic segmentation comparison across six test images](../figures/segmentation_qualitative.png)](../figures/segmentation_qualitative.pdf)
+[![Qualitative semantic segmentation comparison across six test images](../../assets/benchmarks/segmentation_qualitative.png)](../../assets/benchmarks/segmentation_qualitative.pdf)

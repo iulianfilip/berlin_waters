@@ -1,111 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berlin Waters — Trial website</title>
-  <meta name="description" content="Explore Berlin Waters: eight inland waterway scenes with LiDAR, stereo images, IMU, GNSS, reference trajectories, and semantic annotations.">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Berlin Waters Dataset">
-  <meta property="og:description" content="Multi-sensor recordings from Berlin’s inland waterways for SLAM, perception, and semantic understanding.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://iulianfilip.github.io/berlin_waters/assets/overview.webp">
-  <meta property="og:url" content="https://iulianfilip.github.io/berlin_waters/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Berlin Waters Dataset</title>
+<meta content="Explore Berlin Waters: eight inland waterway scenes with LiDAR, stereo images, IMU, GNSS, reference trajectories, and semantic annotations." name="description"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="Berlin Waters Dataset" property="og:title"/>
+<meta content="Multi-sensor recordings from Berlin’s inland waterways for SLAM, perception, and semantic understanding." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://iulianfilip.github.io/berlin_waters/assets/overview.webp" property="og:image"/>
+<meta content="https://iulianfilip.github.io/berlin_waters/" property="og:url"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="wordmark" href="#overview">Berlin <span>Waters</span></a>
-      <div class="nav-links"><a href="#sensors">Sensors</a><a href="#scenes">Scenes</a><a href="#access">Get the data</a><a href="https://github.com/iulianfilip/berlin_waters">GitHub</a></div>
-    </nav>
-  </header>
-  <aside class="trial-notice" aria-label="Website status"><div class="wrap"><strong>Under construction · Trial website</strong><p>Content and download links are being prepared.</p></div></aside>
-  <main id="main">
-    <section class="hero wrap" id="overview" aria-labelledby="title">
-      <p class="eyebrow">Berlin, Germany · Inland waterways</p>
-      <h1 id="title">Berlin <span>Waters</span></h1>
-      <p class="subtitle">An inland waterway dataset</p>
-      <p class="intro">Multi-sensor recordings from urban canals, vegetated waterways, and water locks.<br class="desktop-break"> For research in SLAM, perception, and semantic understanding.</p>
-      <div class="actions"><a class="button primary" href="#scenes">Explore the scenes</a><a class="button" href="https://github.com/iulianfilip/berlin_waters">Dataset repository</a></div>
-      <figure class="overview-figure"><img src="assets/overview.webp" alt="Berlin Waters overview showing AURORA, urban canals, bridges, vessels, a water lock, semantic labels, and LiDAR scans" width="1800" height="652" fetchpriority="high"><figcaption>One dataset, from open waterways to confined water locks.</figcaption></figure>
-      <dl class="statistics" aria-label="Dataset at a glance"><div><dt>8</dt><dd>recorded scenes</dd></div><div><dt>19.70 <span>km</span></dt><dd>reference trajectories</dd></div><div><dt>2,900</dt><dd>annotated images</dd></div><div><dt>7</dt><dd>semantic classes</dd></div></dl>
-      <p class="overview-note">ROS 2 bags pair LiDAR, stereo images, IMU, and multi-antenna GNSS with post-processed RTK-GNSS reference trajectories and raw GNSS observations in RINEX format.</p>
-    </section>
-    <section class="section tinted" id="sensors" aria-labelledby="sensors-title"><div class="wrap">
-      <div class="section-heading"><p class="eyebrow">The recording platform</p><h2 id="sensors-title">On board AURORA</h2><p>A research vessel equipped to observe the waterway from several perspectives.</p></div>
-      <div class="sensor-layout">
-        <figure class="hardware"><img src="assets/aurora.webp" width="1500" height="899" loading="lazy" alt="AURORA research vessel with annotated sensor mounting locations"><figcaption>AURORA and its sensor mounting arrangement.</figcaption></figure>
-        <div class="sensor-copy"><dl class="sensor-list">
-          <div><dt>LiDAR</dt><dd>Velodyne VLP32C and Livox Avia<br><span>10 Hz</span></dd></div>
-          <div><dt>Stereo camera</dt><dd>Stereolabs ZED 2i<br><span>1920 × 1080 pixels · 10 Hz</span></dd></div>
-          <div><dt>IMU</dt><dd>Xsens MTi-680G<br><span>400 Hz · camera IMU also recorded</span></dd></div>
-          <div><dt>GNSS</dt><dd>u-blox receivers and geodetic antennas<br><span>GNSS fixes, reference trajectories, and RINEX observations</span></dd></div>
-        </dl><p class="small-note">Ouster OS0-128 recordings are available on request and are not included by default.</p></div>
-      </div>
-      <p class="calibration-note">All scenes share the same <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/extrinsics.yaml">sensor extrinsics</a> and <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/camera_intrinsics.yaml">stereo intrinsics</a>. Ground truth tracks the Xsens body frame; the <a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/ground_truth/README.md">GT conversion guide</a> explains how to track another calibrated sensor.</p>
-    </div></section>
-    <section class="section wrap" id="scenes" aria-labelledby="scenes-title">
-      <div class="section-heading"><p class="eyebrow">Explore the dataset</p><h2 id="scenes-title">Eight scenes on the water</h2><p>Port areas, bridges, vessel encounters, vegetation, and water locks. Select a scene to see its route and camera preview.</p></div>
-      <div id="scene-view" class="scene-view">
-        <div class="scene-heading"><div><h3 id="scene-name">berlin_00</h3><p id="scene-description">This scene covers a port area with a bridge passing and scene revisiting.</p></div><button id="preview-toggle" class="button small" type="button" aria-pressed="false" hidden>Play preview</button></div>
-        <div class="scene-media"><figure><img id="scene-map" src="assets/berlin_00_map.webp" width="800" height="451" loading="lazy" alt="Reference trajectory for berlin_00 on a map of Berlin waterways"><figcaption>Reference trajectory</figcaption></figure><figure><img id="scene-preview" src="assets/berlin_00_preview.webp" width="400" height="225" loading="lazy" alt="Camera view from berlin_00"><figcaption>Camera preview</figcaption></figure></div>
-        <p id="scene-meta" class="scene-meta">Collected May 22, 2025 · 10.3 min · 1.42 km</p>
-        <span id="scene-status" class="sr-only" role="status" aria-live="polite"></span>
-      </div>
-      <div class="table-scroll"><table class="scene-table"><caption class="sr-only">Scene descriptions, durations in minutes, and distances in kilometers. Scene buttons update the preview above.</caption><thead><tr><th scope="col">Scene</th><th scope="col">Description</th><th scope="col">Time <span>(min)</span></th><th scope="col">Distance <span>(km)</span></th></tr></thead><tbody>
-            <tr data-id="00" data-date="May 22, 2025" data-size="9.02 GB" data-duration="10.3" data-distance="1.42" data-description="This scene covers a port area with a bridge passing and scene revisiting." class="selected">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="true" aria-controls="scene-view">berlin_00</button></th>
-              <td>A port area with a bridge passing and scene revisiting.</td>
-              <td>10.3</td><td>1.42</td>
-            </tr>
-            <tr data-id="01" data-date="May 22, 2025" data-size="14.33 GB" data-duration="17.0" data-distance="2.26" data-description="This scene covers a port area with scene revisiting." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_01</button></th>
-              <td>A port area with scene revisiting.</td>
-              <td>17.0</td><td>2.26</td>
-            </tr>
-            <tr data-id="02" data-date="May 22, 2025" data-size="17.62 GB" data-duration="19.7" data-distance="2.67" data-description="This scene covers port and vegetation-dominated areas with scene revisiting, bridge passings, and vessel encounters." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_02</button></th>
-              <td>Port and vegetation-dominated areas with scene revisiting, bridge passings, and vessel encounters.</td>
-              <td>19.7</td><td>2.67</td>
-            </tr>
-            <tr data-id="03" data-date="May 22, 2025" data-size="21.75 GB" data-duration="21.9" data-distance="3.53" data-description="This scene covers a forward and backward vegetation-dominated canal trajectory." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_03</button></th>
-              <td>A forward and backward vegetation-dominated canal trajectory.</td>
-              <td>21.9</td><td>3.53</td>
-            </tr>
-            <tr data-id="04" data-date="May 21, 2025" data-size="17.44 GB" data-duration="18.6" data-distance="2.65" data-description="This scene covers an urban area with bridge passings and vessel encounters." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_04</button></th>
-              <td>An urban area with bridge passings and vessel encounters.</td>
-              <td>18.6</td><td>2.65</td>
-            </tr>
-            <tr data-id="05" data-date="May 20, 2025" data-size="27.78 GB" data-duration="28.8" data-distance="1.00" data-description="This scene covers entry into and exit from a water lock, including a vessel encounter." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_05</button></th>
-              <td>Entry into and exit from a water lock, including a vessel encounter.</td>
-              <td>28.8</td><td>1.00</td>
-            </tr>
-            <tr data-id="06" data-date="May 22, 2025" data-size="12.33 GB" data-duration="12.3" data-distance="0.42" data-description="This scene covers entry into and exit from a water lock." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_06</button></th>
-              <td>Entry into and exit from a water lock.</td>
-              <td>12.3</td><td>0.42</td>
-            </tr>
-            <tr data-id="07" data-date="May 20, 2025" data-size="40.26 GB" data-duration="43.7" data-distance="5.75" data-description="This scene follows a complete loop through urban and vegetated areas, with vessel encounters." class="">
-              <th scope="row"><button class="scene-select" type="button" aria-pressed="false" aria-controls="scene-view">berlin_07</button></th>
-              <td>A complete loop through urban and vegetated areas, with vessel encounters.</td>
-              <td>43.7</td><td>5.75</td>
-            </tr>
-      </tbody></table></div>
-      <p class="small-note">Distances follow the reference trajectories. Full collection dates, file sizes, and scene details are in the <a href="https://github.com/iulianfilip/berlin_waters#scene-overview">dataset repository</a>.</p>
-      <noscript><p>All eight scenes are listed above. Enable JavaScript to switch the map and preview, or visit the <a href="https://github.com/iulianfilip/berlin_waters#scene-details">scene gallery in the repository</a>.</p></noscript>
-    </section>
-    <section class="section tinted" id="access" aria-labelledby="access-title"><div class="wrap access-layout">
-      <div><p class="eyebrow">Start working with the data</p><h2 id="access-title">Data and resources</h2><p>Download links will be added with the public dataset release. For access inquiries, contact <a href="mailto:iulian.filip@dlr.de">iulian.filip@dlr.de</a>.</p><div class="actions left"><a class="button primary" href="https://github.com/iulianfilip/berlin_waters">View the repository</a><a class="button" href="mailto:iulian.filip@dlr.de?subject=Berlin%20Waters%20dataset%20access">Contact the team</a></div></div>
-      <dl class="resource-list"><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/extraction/README.md">Extract data</a></dt><dd>Export images, point clouds, IMU, and GNSS from .mcap or decompressed .db3 bags.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/visualization/README.md">Visualize recordings</a></dt><dd>Use Rerun, RViz, or Foxglove to inspect the scenes.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/README.md">Sensor calibration</a></dt><dd>Find calibration files, frame conventions, and ground-truth conversion guidance.</dd></div></dl>
-    </div></section>
-  </main>
-  <footer class="footer wrap"><div><a class="wordmark" href="#overview">Berlin <span>Waters</span></a><p>DLR · Institute of Communications and Navigation</p></div><div><p>Dataset license: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p><p>Citation information will be added with the publication.</p></div></footer>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation" class="nav wrap">
+<a class="wordmark" href="#overview">Berlin <span>Waters</span></a>
+<div class="nav-links"><a href="#sensors">Sensors</a><a href="#scenes">Scenes</a><a href="#benchmarks">Benchmarks</a><a href="#access">Get the data</a><a href="https://github.com/iulianfilip/berlin_waters">GitHub</a></div>
+</nav>
+</header>
+<aside aria-label="Website status" class="trial-notice"><div class="wrap"><strong>Under construction</strong></div></aside>
+<main id="main">
+<section aria-labelledby="title" class="hero wrap" id="overview">
+<p class="eyebrow">Berlin, Germany · Inland waterways</p>
+<h1 id="title">Berlin <span>Waters</span></h1>
+<p class="subtitle">An inland waterway dataset</p>
+<p class="intro">Multi-sensor recordings from urban canals, vegetated waterways, and water locks.<br class="desktop-break"/> For research in SLAM, perception, and semantic understanding.</p>
+<div class="actions"><a class="button primary" href="#scenes">Explore the scenes</a><a class="button" href="https://github.com/iulianfilip/berlin_waters">Dataset tools</a></div>
+<figure class="overview-figure"><img alt="Berlin Waters overview showing AURORA, urban canals, bridges, vessels, a water lock, semantic labels, and LiDAR scans" fetchpriority="high" height="652" src="assets/overview.webp" width="1800"/><figcaption>One dataset, from open waterways to confined water locks.</figcaption></figure>
+<dl aria-label="Dataset at a glance" class="statistics"><div><dt>8</dt><dd>recorded scenes</dd></div><div><dt>19.70 <span>km</span></dt><dd>reference trajectories</dd></div><div><dt>2,900</dt><dd>annotated images</dd></div><div><dt>7</dt><dd>semantic classes</dd></div></dl>
+<p class="overview-note">ROS 2 bags pair LiDAR, stereo images, IMU, and multi-antenna GNSS with post-processed RTK-GNSS reference trajectories and raw GNSS observations in RINEX format.</p><p class="overview-note">Semantic annotations distinguish sky, water, vegetation, bridge, vessel, river bank, and other.</p>
+</section>
+<section aria-labelledby="sensors-title" class="section tinted" id="sensors"><div class="wrap">
+<div class="section-heading"><p class="eyebrow">The recording platform</p><h2 id="sensors-title">On board AURORA</h2><p>A research vessel equipped to observe the waterway from several perspectives.</p></div>
+<div class="sensor-layout">
+<figure class="hardware"><img alt="AURORA research vessel with annotated sensor mounting locations" height="899" loading="lazy" src="assets/aurora.webp" width="1500"/><figcaption>AURORA and its sensor mounting arrangement.</figcaption></figure>
+<div class="sensor-copy"><dl class="sensor-list">
+<div><dt>LiDAR</dt><dd>Velodyne VLP32C and Livox Avia<br/><span>10 Hz</span></dd></div>
+<div><dt>Stereo camera</dt><dd>Stereolabs ZED 2i<br/><span>1920 × 1080 pixels · 10 Hz</span></dd></div>
+<div><dt>IMU</dt><dd>Xsens MTi-680G<br/><span>400 Hz · camera IMU also recorded</span></dd></div>
+<div><dt>GNSS</dt><dd>u-blox receivers and geodetic antennas<br/><span>GNSS fixes, reference trajectories, and RINEX observations</span></dd></div>
+</dl><p class="small-note">Ouster OS0-128 recordings are available on request and are not included by default.</p></div>
+</div><figure class="hardware hardware-layout"><a href="assets/aurora-layout.webp"><img alt="AURORA sensor layout with side and overhead views, coordinate frames, and mounting dimensions" height="1129" loading="lazy" src="assets/aurora-layout.webp" width="1800"/></a><figcaption>Sensor positions and coordinate frames. Select the diagram to view it at full size.</figcaption></figure>
+<details class="sensor-details"><summary>Recorded sensors and topics</summary><div class="table-scroll"><table class="sensor-table"><caption class="sr-only">Sensor recording rates, fields of view, and ROS 2 topics</caption><thead><tr><th scope="col">Sensor</th><th scope="col">Recording</th><th scope="col">Topics / files</th></tr></thead><tbody><tr><th scope="row">Velodyne VLP32C</th><td>10 Hz · 360° × 40° field of view</td><td><code>/VLP32/velodyne_points</code></td></tr><tr><th scope="row">Livox Avia</th><td>10 Hz · 70.4° × 77.2° field of view</td><td><code>/livox/lidar</code></td></tr><tr><th scope="row">Ouster OS0-128</th><td>10 Hz · 360° × 90° field of view · on request</td><td><code>/ouster/points</code></td></tr><tr><th scope="row">ZED 2i</th><td>1920 × 1080 · 10 Hz stereo · 400 Hz IMU</td><td><code>/zed/zed_node/left/image_rect_color/compressed</code><br/><code>/zed/zed_node/right/image_rect_color/compressed</code><br/><code>/zed/zed_node/imu/data</code></td></tr><tr><th scope="row">Xsens MTi-680G</th><td>400 Hz IMU · 4 Hz connected u-blox GNSS</td><td><code>/xsens/imu/data</code><br/><code>/xsens/gnss</code></td></tr><tr><th scope="row">3 × u-blox M8T EVK</th><td>5 Hz GNSS fixes</td><td><code>/ublox_1/fix</code><br/><code>/ublox_2/fix</code><br/><code>/ublox_3/fix</code></td></tr><tr><th scope="row">3 × JAVAD GNSS</th><td>2 Hz raw observations · roof-mounted geodetic antennas</td><td><code>RINEX .rnx and .obs files; no ROS 2 topic</code></td></tr></tbody></table></div></details><p class="calibration-note">All scenes share the same <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/extrinsics.yaml">sensor extrinsics</a> and <a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/camera_intrinsics.yaml">stereo intrinsics</a>. Ground truth tracks the Xsens body frame; the <a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/ground_truth/README.md">GT conversion guide</a> explains how to track another calibrated sensor.</p>
+</div></section>
+<section aria-labelledby="scenes-title" class="section wrap" id="scenes">
+<div class="section-heading"><p class="eyebrow">Explore the dataset</p><h2 id="scenes-title">Eight scenes on the water</h2><p>Port areas, bridges, vessel encounters, vegetation, and water locks. Select a scene to see its route and camera preview.</p></div>
+<div class="scene-view" id="scene-view">
+<div class="scene-heading"><div><h3 id="scene-name">berlin_00</h3><p id="scene-description">This scene covers a port area with a bridge passing and scene revisiting.</p></div></div>
+<div class="scene-media"><figure><img alt="Reference trajectory for berlin_00 on a map of Berlin waterways" height="451" id="scene-map" loading="lazy" src="assets/berlin_00_map.webp" width="800"/><figcaption>Reference trajectory</figcaption></figure><figure><img alt="Camera view from berlin_00" height="225" id="scene-preview" loading="lazy" src="assets/berlin_00_animated.webp" width="400"/><figcaption>Camera preview</figcaption></figure></div>
+<p class="scene-meta" id="scene-meta">Collected May 22, 2025 · 9.02 GB · 10.3 min · 1.42 km</p>
+<span aria-live="polite" class="sr-only" id="scene-status" role="status"></span>
+</div>
+<div class="table-scroll"><table class="scene-table"><caption class="sr-only">Scene descriptions, duration, distance, collection date, and compressed MCAP bag size. Scene buttons update the preview above.</caption><thead><tr><th scope="col">Scene</th><th scope="col">Description</th><th scope="col">Time <span>(min)</span></th><th scope="col">Distance <span>(km)</span></th><th scope="col">Collected</th><th scope="col">Bag size</th></tr></thead><tbody>
+<tr class="selected" data-date="May 22, 2025" data-description="This scene covers a port area with a bridge passing and scene revisiting." data-distance="1.42" data-duration="10.3" data-id="00" data-size="9.02 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="true" class="scene-select" type="button">berlin_00</button></th>
+<td>A port area with a bridge passing and scene revisiting.</td>
+<td>10.3</td><td>1.42</td>
+<td>May 22, 2025</td><td>9.02 GB</td></tr>
+<tr class="" data-date="May 22, 2025" data-description="This scene covers a port area with scene revisiting." data-distance="2.26" data-duration="17.0" data-id="01" data-size="14.33 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_01</button></th>
+<td>A port area with scene revisiting.</td>
+<td>17.0</td><td>2.26</td>
+<td>May 22, 2025</td><td>14.33 GB</td></tr>
+<tr class="" data-date="May 22, 2025" data-description="This scene covers port and vegetation-dominated areas with scene revisiting, bridge passings, and vessel encounters." data-distance="2.67" data-duration="19.7" data-id="02" data-size="17.62 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_02</button></th>
+<td>Port and vegetation-dominated areas with scene revisiting, bridge passings, and vessel encounters.</td>
+<td>19.7</td><td>2.67</td>
+<td>May 22, 2025</td><td>17.62 GB</td></tr>
+<tr class="" data-date="May 22, 2025" data-description="This scene covers a forward and backward vegetation-dominated canal trajectory." data-distance="3.53" data-duration="21.9" data-id="03" data-size="21.75 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_03</button></th>
+<td>A forward and backward vegetation-dominated canal trajectory.</td>
+<td>21.9</td><td>3.53</td>
+<td>May 22, 2025</td><td>21.75 GB</td></tr>
+<tr class="" data-date="May 21, 2025" data-description="This scene covers an urban area with bridge passings and vessel encounters." data-distance="2.65" data-duration="18.6" data-id="04" data-size="17.44 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_04</button></th>
+<td>An urban area with bridge passings and vessel encounters.</td>
+<td>18.6</td><td>2.65</td>
+<td>May 21, 2025</td><td>17.44 GB</td></tr>
+<tr class="" data-date="May 20, 2025" data-description="This scene covers entry into and exit from a water lock, including a vessel encounter." data-distance="1.00" data-duration="28.8" data-id="05" data-size="27.78 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_05</button></th>
+<td>Entry into and exit from a water lock, including a vessel encounter.</td>
+<td>28.8</td><td>1.00</td>
+<td>May 20, 2025</td><td>27.78 GB</td></tr>
+<tr class="" data-date="May 22, 2025" data-description="This scene covers entry into and exit from a water lock." data-distance="0.42" data-duration="12.3" data-id="06" data-size="12.33 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_06</button></th>
+<td>Entry into and exit from a water lock.</td>
+<td>12.3</td><td>0.42</td>
+<td>May 22, 2025</td><td>12.33 GB</td></tr>
+<tr class="" data-date="May 20, 2025" data-description="This scene follows a complete loop through urban and vegetated areas, with vessel encounters." data-distance="5.75" data-duration="43.7" data-id="07" data-size="40.26 GB">
+<th scope="row"><button aria-controls="scene-view" aria-pressed="false" class="scene-select" type="button">berlin_07</button></th>
+<td>A complete loop through urban and vegetated areas, with vessel encounters.</td>
+<td>43.7</td><td>5.75</td>
+<td>May 20, 2025</td><td>40.26 GB</td></tr>
+</tbody></table></div>
+<p class="small-note">Distances follow the reference trajectories. File sizes refer to compressed .mcap bags.</p>
+<noscript><p>All eight scenes are listed above. Enable JavaScript to switch the map and camera preview.</p></noscript>
+</section>
+<section aria-labelledby="benchmarks-title" class="section tinted" id="benchmarks"><div class="wrap"><div class="section-heading"><p class="eyebrow">Reference results</p><h2 id="benchmarks-title">Benchmarks</h2><p>Explore trajectory estimation, semantic segmentation, and GNSS positioning results.</p></div><div class="benchmark-links"><a href="benchmarks.html#slam"><h3>SLAM</h3><p>LiDAR and stereo-camera trajectory errors across the training scenes.</p><span>View results →</span></a><a href="benchmarks.html#segmentation"><h3>Segmentation</h3><p>Training settings, learning curves, test metrics, and qualitative comparisons.</p><span>View results →</span></a><a href="benchmarks.html#gnss"><h3>GNSS</h3><p>Horizontal and vertical positioning errors for SPP, PPP float, and PPP-HAS.</p><span>View results →</span></a></div></div></section><section aria-labelledby="access-title" class="section" id="access"><div class="wrap access-layout">
+<div><p class="eyebrow">Start working with the data</p><h2 id="access-title">Data and resources</h2><p>Download links will be added with the public dataset release. For access inquiries, contact <a href="mailto:iulian.filip@dlr.de">iulian.filip@dlr.de</a>.</p><div class="actions left"><a class="button primary" href="https://github.com/iulianfilip/berlin_waters">Tools on GitHub</a><a class="button" href="mailto:iulian.filip@dlr.de?subject=Berlin%20Waters%20dataset%20access">Contact the team</a></div></div>
+<dl class="resource-list"><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/extraction/README.md">Extract data</a></dt><dd>Export images, point clouds, IMU, and GNSS from .mcap or decompressed .db3 bags.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/tools/visualization/README.md">Visualize recordings</a></dt><dd>Use Rerun, RViz, or Foxglove to inspect the scenes.</dd></div><div><dt><a href="https://github.com/iulianfilip/berlin_waters/blob/main/config/README.md">Sensor calibration</a></dt><dd>Find calibration files, frame conventions, and ground-truth conversion guidance.</dd></div></dl>
+</div></section>
+<section class="section tinted" id="about"><div class="wrap about-copy"><h2>License and acknowledgments</h2><p>The dataset is provided for non-commercial academic use under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. For commercial use, contact <a href="mailto:iulian.filip@dlr.de">iulian.filip@dlr.de</a>.</p><p>We thank our colleagues who contributed to the data collection campaign and preparation of this dataset.</p></div></section></main>
+<footer class="footer wrap"><div><a class="wordmark" href="#overview">Berlin <span>Waters</span></a><p>DLR · Institute of Communications and Navigation</p></div><div><p>Dataset license: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p><p>Citation information will be added with the publication.</p></div></footer>
 </body>
 </html>

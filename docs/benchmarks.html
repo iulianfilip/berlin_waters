@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Benchmarks · Berlin Waters
+  </title>
+  <meta content="Berlin Waters benchmark results for LiDAR and stereo SLAM, semantic segmentation, and GNSS positioning." name="description"/>
+  <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <nav aria-label="Main navigation" class="nav wrap">
+    <a class="wordmark" href="index.html#overview">
+     Berlin
+     <span>
+      Waters
+     </span>
+    </a>
+    <div class="nav-links">
+     <a href="index.html#sensors">
+      Sensors
+     </a>
+     <a href="index.html#scenes">
+      Scenes
+     </a>
+     <a aria-current="page" href="benchmarks.html">
+      Benchmarks
+     </a>
+     <a href="index.html#access">
+      Get the data
+     </a>
+     <a href="https://github.com/iulianfilip/berlin_waters">
+      GitHub
+     </a>
+    </div>
+   </nav>
+  </header>
+  <aside aria-label="Website status" class="trial-notice">
+   <div class="wrap">
+    <strong>
+     Under construction
+    </strong>
+   </div>
+  </aside>
+  <main id="main">
+   <section class="benchmark-intro wrap">
+    <p class="eyebrow">
+     Berlin Waters dataset
+    </p>
+    <h1>
+     Benchmarks
+    </h1>
+    <p class="intro">
+     Reference results for trajectory estimation, semantic segmentation, and GNSS positioning.
+    </p>
+    <div class="actions">
+     <a class="button" href="#slam">
+      SLAM
+     </a>
+     <a class="button" href="#segmentation">
+      Segmentation
+     </a>
+     <a class="button" href="#gnss">
+      GNSS
+     </a>
+    </div>
+   </section>
+   <section aria-labelledby="slam-title" class="section wrap" id="slam">
+    <div class="section-heading">
+     <p class="eyebrow">
+      Trajectory estimation
+     </p>
+     <h2 id="slam-title">
+      SLAM
+     </h2>
+     <p>
+      We benchmark SLAM pipelines separately for each available LiDAR and the stereo camera on training scenes 00–05 using Absolute Trajectory Error (ATE).
+     </p>
+    </div>
+    <p class="rank-key">
+     <span class="best">
+      ● Best
+     </span>
+     <span class="second">
+      ● Second best
+     </span>
+    </p>
+    <article class="benchmark-block" id="velodyne">
+     <h3>
+      Velodyne LiDAR
+     </h3>
+     <div aria-label="Velodyne LiDAR trajectory results" class="table-scroll" role="region" tabindex="0">
+      <table class="benchmark-table slam-table">
+       <caption>
+        ATE position (m) · lower is better
+       </caption>
+       <thead>
+        <tr>
+         <th scope="col">
+          Group
+         </th>
+         <th scope="col">
+          Algorithm
+         </th>
+         <th scope="col">
+          00
+         </th>
+         <th scope="col">
+          01
+         </th>
+         <th scope="col">
+          02
+         </th>
+         <th scope="col">
+          03
+         </th>
+         <th scope="col">
+          04
+         </th>
+         <th scope="col">
+          05
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/hku-mars/FAST_LIO">
+           FAST-LIO2
+          </a>
+         </th>
+         <td class="metric">
+          2.03
+         </td>
+         <td class="metric">
+          2.60
+         </td>
+         <td class="metric">
+          2.73
+         </td>
+         <td class="metric">
+          34.16
+         </td>
+         <td class="metric">
+          12.00
+         </td>
+         <td class="metric">
+          4.37
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/zijiechenrobotics/ig_lio">
+           iG-LIO
+          </a>
+         </th>
+         <td class="metric second">
+          0.94
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          2.56
+         </td>
+         <td class="metric">
+          2.78
+         </td>
+         <td class="metric second">
+          5.74
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          10.87
+         </td>
+         <td class="metric">
+          1.61
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/HViktorTsoi/PV-LIO">
+           PV-LIO
+          </a>
+         </th>
+         <td class="metric">
+          1.77
+         </td>
+         <td class="metric second">
+          1.31
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          2.21
+         </td>
+         <td class="metric">
+          7.47
+         </td>
+         <td class="metric best">
+          3.84
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric second">
+          0.92
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/TixiaoShan/LIO-SAM">
+           LIO-SAM
+          </a>
+         </th>
+         <td class="metric">
+          1.08
+         </td>
+         <td class="metric">
+          3.26
+         </td>
+         <td class="metric second">
+          1.91
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric best">
+          4.70
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          5.44
+         </td>
+         <td class="metric">
+          4.90
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/YJZLuckyBoy/liorf">
+           Liorf
+          </a>
+         </th>
+         <td class="metric">
+          1.06
+         </td>
+         <td class="metric">
+          3.06
+         </td>
+         <td class="metric">
+          2.36
+         </td>
+         <td class="metric">
+          15.33
+         </td>
+         <td class="metric">
+          5.43
+         </td>
+         <td class="metric">
+          7.18
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/url-kaist/se3-lio">
+           SE(3)-LIO
+          </a>
+         </th>
+         <td class="metric">
+          1.40
+         </td>
+         <td class="metric best">
+          1.17
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          2.14
+         </td>
+         <td class="metric">
+          11.68
+         </td>
+         <td class="metric">
+          4.71
+         </td>
+         <td class="metric">
+          1.16
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/ethz-asl/BIEVR-LIO">
+           BIEVR-LIO
+          </a>
+         </th>
+         <td class="metric best">
+          0.88
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          12.59
+         </td>
+         <td class="metric">
+          4.07
+         </td>
+         <td class="metric">
+          11.87
+         </td>
+         <td class="metric second">
+          4.24
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          2.31
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-lio">
+           GenZ-LIO
+          </a>
+         </th>
+         <td class="metric">
+          1.23
+         </td>
+         <td class="metric">
+          1.40
+         </td>
+         <td class="metric best">
+          1.24
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          9.82
+         </td>
+         <td class="metric">
+          8.63
+         </td>
+         <td class="metric best">
+          0.91
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/rko_lio">
+           RKO-LIO
+          </a>
+         </th>
+         <td class="metric">
+          15.95
+         </td>
+         <td class="metric">
+          53.36
+         </td>
+         <td class="metric">
+          27.90
+         </td>
+         <td class="metric">
+          77.19
+         </td>
+         <td class="metric">
+          32.89
+         </td>
+         <td class="metric">
+          54.74
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/kiss-icp">
+           KISS-ICP
+          </a>
+         </th>
+         <td class="metric">
+          19.75
+         </td>
+         <td class="metric">
+          54.01
+         </td>
+         <td class="metric">
+          31.35
+         </td>
+         <td class="metric">
+          107.43
+         </td>
+         <td class="metric">
+          37.12
+         </td>
+         <td class="metric">
+          23.45
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-icp">
+           GenZ-ICP
+          </a>
+         </th>
+         <td class="metric">
+          43.92
+         </td>
+         <td class="metric">
+          53.51
+         </td>
+         <td class="metric">
+          70.57
+         </td>
+         <td class="metric">
+          206.61
+         </td>
+         <td class="metric">
+          108.71
+         </td>
+         <td class="metric">
+          52.24
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/wh200720041/floam">
+           FLOAM
+          </a>
+         </th>
+         <td class="metric">
+          12.29
+         </td>
+         <td class="metric">
+          16.88
+         </td>
+         <td class="metric">
+          5.73
+         </td>
+         <td class="metric">
+          46.51
+         </td>
+         <td class="metric">
+          19.13
+         </td>
+         <td class="metric">
+          8.35
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/YWL0720/I2EKF-LO">
+           I2EKF-LO
+          </a>
+         </th>
+         <td class="metric">
+          9.66
+         </td>
+         <td class="metric">
+          11.62
+         </td>
+         <td class="metric">
+          29.54
+         </td>
+         <td class="metric">
+          67.02
+         </td>
+         <td class="metric">
+          29.53
+         </td>
+         <td class="metric">
+          22.67
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </article>
+    <article class="benchmark-block" id="livox">
+     <h3>
+      Livox LiDAR
+     </h3>
+     <div aria-label="Livox LiDAR trajectory results" class="table-scroll" role="region" tabindex="0">
+      <table class="benchmark-table slam-table">
+       <caption>
+        ATE position (m) · lower is better
+       </caption>
+       <thead>
+        <tr>
+         <th scope="col">
+          Group
+         </th>
+         <th scope="col">
+          Algorithm
+         </th>
+         <th scope="col">
+          00
+         </th>
+         <th scope="col">
+          01
+         </th>
+         <th scope="col">
+          02
+         </th>
+         <th scope="col">
+          03
+         </th>
+         <th scope="col">
+          04
+         </th>
+         <th scope="col">
+          05
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/hku-mars/FAST_LIO">
+           FAST-LIO2
+          </a>
+         </th>
+         <td class="metric">
+          20.74
+         </td>
+         <td class="metric">
+          1.07
+         </td>
+         <td class="metric">
+          4.05
+         </td>
+         <td class="metric">
+          4.08
+         </td>
+         <td class="metric second">
+          2.05
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          1.62
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/zijiechenrobotics/ig_lio">
+           iG-LIO
+          </a>
+         </th>
+         <td class="metric">
+          21.45
+         </td>
+         <td class="metric">
+          2.38
+         </td>
+         <td class="metric best">
+          1.38
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric best">
+          1.40
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric best">
+          1.62
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric best">
+          0.66
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/url-kaist/se3-lio">
+           SE(3)-LIO
+          </a>
+         </th>
+         <td class="metric best">
+          1.50
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          1.66
+         </td>
+         <td class="metric">
+          3.88
+         </td>
+         <td class="metric">
+          6.94
+         </td>
+         <td class="metric">
+          2.95
+         </td>
+         <td class="metric">
+          3.70
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/ethz-asl/BIEVR-LIO">
+           BIEVR-LIO
+          </a>
+         </th>
+         <td class="metric">
+          21.70
+         </td>
+         <td class="metric second">
+          1.03
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          30.75
+         </td>
+         <td class="metric second">
+          1.77
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          13.49
+         </td>
+         <td class="metric">
+          0.73
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-lio">
+           GenZ-LIO
+          </a>
+         </th>
+         <td class="metric second">
+          14.79
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          1.27
+         </td>
+         <td class="metric">
+          4.06
+         </td>
+         <td class="metric">
+          12.17
+         </td>
+         <td class="metric">
+          3.48
+         </td>
+         <td class="metric">
+          1.86
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/rko_lio">
+           RKO-LIO
+          </a>
+         </th>
+         <td class="metric">
+          21.61
+         </td>
+         <td class="metric">
+          1.61
+         </td>
+         <td class="metric">
+          2.71
+         </td>
+         <td class="metric">
+          5.98
+         </td>
+         <td class="metric">
+          26.28
+         </td>
+         <td class="metric">
+          5.44
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/kiss-icp">
+           KISS-ICP
+          </a>
+         </th>
+         <td class="metric">
+          20.94
+         </td>
+         <td class="metric best">
+          0.90
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          3.54
+         </td>
+         <td class="metric">
+          26.25
+         </td>
+         <td class="metric">
+          7.07
+         </td>
+         <td class="metric">
+          0.72
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-icp">
+           GenZ-ICP
+          </a>
+         </th>
+         <td class="metric">
+          21.46
+         </td>
+         <td class="metric">
+          1.48
+         </td>
+         <td class="metric second">
+          2.32
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          6.64
+         </td>
+         <td class="metric">
+          9.59
+         </td>
+         <td class="metric second">
+          0.69
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </article>
+    <article class="benchmark-block" id="ouster">
+     <h3>
+      Ouster LiDAR
+     </h3>
+     <p class="small-note">
+      Ouster data is unavailable for scenes 00–02; those scenes are omitted.
+     </p>
+     <div aria-label="Ouster LiDAR trajectory results" class="table-scroll" role="region" tabindex="0">
+      <table class="benchmark-table slam-table">
+       <caption>
+        ATE position (m) · lower is better
+       </caption>
+       <thead>
+        <tr>
+         <th scope="col">
+          Group
+         </th>
+         <th scope="col">
+          Algorithm
+         </th>
+         <th scope="col">
+          03
+         </th>
+         <th scope="col">
+          04
+         </th>
+         <th scope="col">
+          05
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/hku-mars/FAST_LIO">
+           FAST-LIO2
+          </a>
+         </th>
+         <td class="metric">
+          19.78
+         </td>
+         <td class="metric">
+          19.97
+         </td>
+         <td class="metric">
+          288.55
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/zijiechenrobotics/ig_lio">
+           iG-LIO
+          </a>
+         </th>
+         <td class="metric best">
+          10.57
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          18.77
+         </td>
+         <td class="metric second">
+          1.05
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/url-kaist/se3-lio">
+           SE(3)-LIO
+          </a>
+         </th>
+         <td class="metric second">
+          13.12
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric second">
+          10.38
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          1.37
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/ethz-asl/BIEVR-LIO">
+           BIEVR-LIO
+          </a>
+         </th>
+         <td class="metric">
+          14.87
+         </td>
+         <td class="metric">
+          189.10
+         </td>
+         <td class="metric">
+          2.14
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-lio">
+           GenZ-LIO
+          </a>
+         </th>
+         <td class="metric">
+          48.57
+         </td>
+         <td class="metric">
+          41.45
+         </td>
+         <td class="metric">
+          2.01
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LIO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/rko_lio">
+           RKO-LIO
+          </a>
+         </th>
+         <td class="metric">
+          24.69
+         </td>
+         <td class="metric">
+          43.26
+         </td>
+         <td class="metric best">
+          0.97
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/PRBonn/kiss-icp">
+           KISS-ICP
+          </a>
+         </th>
+         <td class="metric">
+          25.46
+         </td>
+         <td class="metric">
+          28.44
+         </td>
+         <td class="metric">
+          3.58
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          LO
+         </td>
+         <th scope="row">
+          <a href="https://github.com/cocel-postech/genz-icp">
+           GenZ-ICP
+          </a>
+         </th>
+         <td class="metric">
+          13.94
+         </td>
+         <td class="metric best">
+          9.26
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric">
+          1.52
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </article>
+    <article class="benchmark-block" id="stereo">
+     <h3>
+      Stereo Camera
+     </h3>
+     <div aria-label="Stereo Camera trajectory results" class="table-scroll" role="region" tabindex="0">
+      <table class="benchmark-table slam-table">
+       <caption>
+        ATE position (m) · lower is better
+       </caption>
+       <thead>
+        <tr>
+         <th scope="col">
+          Group
+         </th>
+         <th scope="col">
+          Algorithm
+         </th>
+         <th scope="col">
+          00
+         </th>
+         <th scope="col">
+          01
+         </th>
+         <th scope="col">
+          02
+         </th>
+         <th scope="col">
+          03
+         </th>
+         <th scope="col">
+          04
+         </th>
+         <th scope="col">
+          05
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td class="method-group">
+          Stereo
+         </td>
+         <th scope="row">
+          <a href="https://github.com/rpng/open_vins">
+           OpenVINS
+          </a>
+         </th>
+         <td class="metric">
+          95.14
+         </td>
+         <td class="metric">
+          149.77
+         </td>
+         <td class="metric second">
+          93.42
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          395.75
+         </td>
+         <td class="metric best">
+          48.78
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric second">
+          86.91
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          Stereo
+         </td>
+         <th scope="row">
+          <a href="https://github.com/HKUST-Aerial-Robotics/VINS-Fusion">
+           VINS-Fusion
+          </a>
+         </th>
+         <td class="metric second">
+          77.59
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric second">
+          77.64
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          150.07
+         </td>
+         <td class="metric best">
+          141.51
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric second">
+          121.48
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric best">
+          84.18
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+        </tr>
+        <tr>
+         <td class="method-group">
+          Stereo
+         </td>
+         <th scope="row">
+          <a href="https://github.com/UZ-SLAMLab/ORB_SLAM3">
+           ORB-SLAM3
+          </a>
+         </th>
+         <td class="metric best">
+          52.86
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric best">
+          25.15
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric best">
+          67.44
+          <span class="sr-only">
+           (best)
+          </span>
+         </td>
+         <td class="metric second">
+          318.82
+          <span class="sr-only">
+           (second best)
+          </span>
+         </td>
+         <td class="metric">
+          155.76
+         </td>
+         <td class="metric">
+          105.22
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </article>
+    <article class="benchmark-block">
+     <h3>
+      LIO-SAM with and without GPS integration
+     </h3>
+     <p>
+      A comparison on
+      <code>
+       berlin_00
+      </code>
+      .
+     </p>
+     <figure class="result-figure trajectory-figure">
+      <img alt="LIO-SAM trajectory on berlin_00 with and without GPS integration" height="450" loading="lazy" src="assets/benchmarks/slam_berlin_00.webp" width="800"/>
+      <figcaption>
+       LIO-SAM on berlin_00.
+      </figcaption>
+     </figure>
+    </article>
+   </section>
+   <section aria-labelledby="segmentation-title" class="section tinted" id="segmentation">
+    <div class="wrap">
+     <div class="section-heading">
+      <p class="eyebrow">
+       Semantic understanding
+      </p>
+      <h2 id="segmentation-title">
+       Segmentation
+      </h2>
+      <p>
+       DeepLabV3+ and U-Net++ with ResNet50 encoders, and SegFormer-B0 with a MiT-B0 encoder. All models are trained from scratch.
+      </p>
+     </div>
+     <p>
+      <strong>
+       Training:
+      </strong>
+      An 80%/10%/10% train/validation/test image split, with all recorded scenes represented in each subset; 256 × 256 images and masks; 50 epochs; Adam with an initial learning rate of 0.001 and unweighted cross-entropy loss.
+     </p>
+     <article class="benchmark-block">
+      <h3>
+       Training and validation
+      </h3>
+      <p>
+       Loss and pixel accuracy over 50 epochs.
+      </p>
+      <figure class="result-figure">
+       <a href="assets/benchmarks/segmentation_training_curves.pdf">
+        <img alt="Training and validation loss and pixel accuracy for DeepLabV3+, U-Net++, and SegFormer-B0" height="647" loading="lazy" src="assets/benchmarks/segmentation_training_curves.png" width="2400"/>
+       </a>
+       <figcaption>
+        <a href="assets/benchmarks/segmentation_training_curves.pdf">
+         Full-size PDF
+        </a>
+       </figcaption>
+      </figure>
+     </article>
+     <article class="benchmark-block">
+      <h3>
+       Test image metrics
+      </h3>
+      <p>
+       Pixel accuracy, mean pixel accuracy, mean intersection over union, and mean Dice coefficient for selected test images.
+      </p>
+      <figure class="result-figure">
+       <a href="assets/benchmarks/segmentation_test_metrics.pdf">
+        <img alt="Pixel accuracy, mean pixel accuracy, mean IoU, and mean Dice coefficient for selected test images" height="1725" loading="lazy" src="assets/benchmarks/segmentation_test_metrics.png" width="2400"/>
+       </a>
+       <figcaption>
+        <a href="assets/benchmarks/segmentation_test_metrics.pdf">
+         Full-size PDF
+        </a>
+       </figcaption>
+      </figure>
+     </article>
+     <article class="benchmark-block">
+      <h3>
+       Qualitative results
+      </h3>
+      <p>
+       Columns show the resized input, ground truth, and predictions from DeepLabV3+, U-Net++, and SegFormer-B0.
+      </p>
+      <figure class="result-figure">
+       <a href="assets/benchmarks/segmentation_qualitative.pdf">
+        <img alt="Qualitative semantic segmentation comparison across six test images" height="2400" loading="lazy" src="assets/benchmarks/segmentation_qualitative.png" width="2011"/>
+       </a>
+       <figcaption>
+        <a href="assets/benchmarks/segmentation_qualitative.pdf">
+         Full-size PDF
+        </a>
+       </figcaption>
+      </figure>
+     </article>
+    </div>
+   </section>
+   <section aria-labelledby="gnss-title" class="section wrap" id="gnss">
+    <div class="section-heading">
+     <p class="eyebrow">
+      Positioning
+     </p>
+     <h2 id="gnss-title">
+      GNSS
+     </h2>
+     <p>
+      Horizontal (H) and vertical (V) RMSE and CDF95 for the front-left antenna. All values are in meters, rounded to two decimal places. The final row reports the median across the six scenes.
+     </p>
+    </div>
+    <div aria-label="GNSS positioning results" class="table-scroll" role="region" tabindex="0">
+     <table class="benchmark-table gnss-table">
+      <caption>
+       Front-left antenna positioning error (m)
+      </caption>
+      <thead>
+       <tr>
+        <th rowspan="3" scope="col">
+         Scene
+        </th>
+        <th colspan="4" scope="colgroup">
+         SPP
+        </th>
+        <th colspan="4" scope="colgroup">
+         PPP float
+        </th>
+        <th colspan="4" scope="colgroup">
+         PPP-HAS
+        </th>
+       </tr>
+       <tr>
+        <th colspan="2" scope="colgroup">
+         RMSE
+        </th>
+        <th colspan="2" scope="colgroup">
+         CDF95
+        </th>
+        <th colspan="2" scope="colgroup">
+         RMSE
+        </th>
+        <th colspan="2" scope="colgroup">
+         CDF95
+        </th>
+        <th colspan="2" scope="colgroup">
+         RMSE
+        </th>
+        <th colspan="2" scope="colgroup">
+         CDF95
+        </th>
+       </tr>
+       <tr>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+        <th scope="col">
+         H
+        </th>
+        <th scope="col">
+         V
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="">
+        <th scope="row">
+         00
+        </th>
+        <td class="metric">
+         7.24
+        </td>
+        <td class="metric">
+         8.97
+        </td>
+        <td class="metric">
+         2.53
+        </td>
+        <td class="metric">
+         5.41
+        </td>
+        <td class="metric">
+         0.25
+        </td>
+        <td class="metric">
+         0.99
+        </td>
+        <td class="metric">
+         0.55
+        </td>
+        <td class="metric">
+         1.42
+        </td>
+        <td class="metric">
+         0.27
+        </td>
+        <td class="metric">
+         0.82
+        </td>
+        <td class="metric">
+         0.43
+        </td>
+        <td class="metric">
+         1.34
+        </td>
+       </tr>
+       <tr class="">
+        <th scope="row">
+         01
+        </th>
+        <td class="metric">
+         1.13
+        </td>
+        <td class="metric">
+         4.83
+        </td>
+        <td class="metric">
+         1.40
+        </td>
+        <td class="metric">
+         5.50
+        </td>
+        <td class="metric">
+         0.24
+        </td>
+        <td class="metric">
+         0.59
+        </td>
+        <td class="metric">
+         0.31
+        </td>
+        <td class="metric">
+         1.10
+        </td>
+        <td class="metric">
+         0.25
+        </td>
+        <td class="metric">
+         0.49
+        </td>
+        <td class="metric">
+         0.36
+        </td>
+        <td class="metric">
+         0.84
+        </td>
+       </tr>
+       <tr class="">
+        <th scope="row">
+         02
+        </th>
+        <td class="metric">
+         3.95
+        </td>
+        <td class="metric">
+         7.18
+        </td>
+        <td class="metric">
+         2.20
+        </td>
+        <td class="metric">
+         10.07
+        </td>
+        <td class="metric">
+         0.48
+        </td>
+        <td class="metric">
+         1.13
+        </td>
+        <td class="metric">
+         0.72
+        </td>
+        <td class="metric">
+         1.00
+        </td>
+        <td class="metric">
+         0.50
+        </td>
+        <td class="metric">
+         1.08
+        </td>
+        <td class="metric">
+         0.73
+        </td>
+        <td class="metric">
+         0.75
+        </td>
+       </tr>
+       <tr class="">
+        <th scope="row">
+         03
+        </th>
+        <td class="metric">
+         4.25
+        </td>
+        <td class="metric">
+         8.10
+        </td>
+        <td class="metric">
+         1.99
+        </td>
+        <td class="metric">
+         2.91
+        </td>
+        <td class="metric">
+         0.34
+        </td>
+        <td class="metric">
+         0.87
+        </td>
+        <td class="metric">
+         0.57
+        </td>
+        <td class="metric">
+         1.52
+        </td>
+        <td class="metric">
+         0.35
+        </td>
+        <td class="metric">
+         0.82
+        </td>
+        <td class="metric">
+         0.59
+        </td>
+        <td class="metric">
+         1.62
+        </td>
+       </tr>
+       <tr class="">
+        <th scope="row">
+         04
+        </th>
+        <td class="metric">
+         4.01
+        </td>
+        <td class="metric">
+         6.46
+        </td>
+        <td class="metric">
+         2.74
+        </td>
+        <td class="metric">
+         7.88
+        </td>
+        <td class="metric">
+         0.31
+        </td>
+        <td class="metric">
+         0.67
+        </td>
+        <td class="metric">
+         0.54
+        </td>
+        <td class="metric">
+         1.14
+        </td>
+        <td class="metric">
+         0.35
+        </td>
+        <td class="metric">
+         0.43
+        </td>
+        <td class="metric">
+         0.62
+        </td>
+        <td class="metric">
+         0.88
+        </td>
+       </tr>
+       <tr class="">
+        <th scope="row">
+         05
+        </th>
+        <td class="metric">
+         5.73
+        </td>
+        <td class="metric">
+         6.66
+        </td>
+        <td class="metric">
+         5.32
+        </td>
+        <td class="metric">
+         9.69
+        </td>
+        <td class="metric">
+         1.40
+        </td>
+        <td class="metric">
+         2.09
+        </td>
+        <td class="metric">
+         3.11
+        </td>
+        <td class="metric">
+         4.39
+        </td>
+        <td class="metric">
+         2.27
+        </td>
+        <td class="metric">
+         3.01
+        </td>
+        <td class="metric">
+         4.42
+        </td>
+        <td class="metric">
+         6.51
+        </td>
+       </tr>
+       <tr class="median">
+        <th scope="row">
+         Median
+        </th>
+        <td class="metric">
+         4.13
+        </td>
+        <td class="metric">
+         6.92
+        </td>
+        <td class="metric">
+         2.37
+        </td>
+        <td class="metric">
+         6.69
+        </td>
+        <td class="metric">
+         0.33
+        </td>
+        <td class="metric">
+         0.93
+        </td>
+        <td class="metric">
+         0.56
+        </td>
+        <td class="metric">
+         1.28
+        </td>
+        <td class="metric">
+         0.35
+        </td>
+        <td class="metric">
+         0.82
+        </td>
+        <td class="metric">
+         0.61
+        </td>
+        <td class="metric">
+         1.11
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+  <footer class="footer wrap">
+   <div>
+    <a class="wordmark" href="index.html#overview">
+     Berlin
+     <span>
+      Waters
+     </span>
+    </a>
+    <p>
+     DLR · Institute of Communications and Navigation
+    </p>
+   </div>
+   <div>
+    <p>
+     Dataset license:
+     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+      CC BY-NC-SA 4.0
+     </a>
+    </p>
+    <p>
+     Citation information will be added with the publication.
+    </p>
+   </div>
+  </footer>
+ </body>
+</html>

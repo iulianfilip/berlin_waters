@@ -1,6 +1,5 @@
 {
-  "content_source": "README.md",
-  "readme_sha256": "d8818e9ab2c1d3606cece396c3b114db1a7d7502482dd10c15cb9cac4f7e626d",
+  "content_source": "docs/index.html; docs/benchmarks/sources/",
   "assets": [
     {
       "source": "figures/DatasetOverview.png",
@@ -207,6 +206,60 @@
       "height": 225,
       "frames": 264,
       "duration_ms": 26400
+    },
+    {
+      "source": "figures/segmentation_training_curves.png",
+      "source_sha256": "18fcc2b450b7aa3ab7df7344163887011653a6f36e4b8240176cdfea5a4ccd43",
+      "asset": "assets/benchmarks/segmentation_training_curves.png",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/segmentation_training_curves.pdf",
+      "source_sha256": "2ed60a7a52d4e0b442bef2367873c38678bcb8eebd244edfbeced95e99888a14",
+      "asset": "assets/benchmarks/segmentation_training_curves.pdf",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/segmentation_test_metrics.png",
+      "source_sha256": "0d9f7911d95ef6a537b7167b69f853cc12ffa9ae7c84d59f1cc8e1c14f5856d7",
+      "asset": "assets/benchmarks/segmentation_test_metrics.png",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/segmentation_test_metrics.pdf",
+      "source_sha256": "b0fa69dcd7329623af38d8c7be22810cdb7abfee5d1d51c2583a7557abe72787",
+      "asset": "assets/benchmarks/segmentation_test_metrics.pdf",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/segmentation_qualitative.png",
+      "source_sha256": "6e2a6815776c2e811d973224fd0e659930ceb465ba8e4c9aeca34841374597ec",
+      "asset": "assets/benchmarks/segmentation_qualitative.png",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/segmentation_qualitative.pdf",
+      "source_sha256": "90d7d68f6264e4a523a832b0cded92f5a3b84279297d17d047ceb4d312d0a33c",
+      "asset": "assets/benchmarks/segmentation_qualitative.pdf",
+      "copied_without_changes": true
+    },
+    {
+      "source": "figures/slam_berlin_00_gif.gif",
+      "source_sha256": "6f4bfb86b82e7289bff0d46a0a71ef9fba9c36786ca132cf7fce0435718ae2ce",
+      "asset": "assets/benchmarks/slam_berlin_00.webp",
+      "width": 800,
+      "height": 450,
+      "source_frames": 450,
+      "duration_ms": 29990
+    },
+    {
+      "source": "figures/AuroraSetup_2.png",
+      "source_sha256": "c42773d906adc5842e0ae57d1eb0e87af0a1806df4d96b52f4dab7b5bfe6cc57",
+      "asset": "assets/aurora-layout.webp",
+      "width": 1800,
+      "height": 1129
     }
-  ]
+  ],
+  "dataset_readme_source_sha256": "d8818e9ab2c1d3606cece396c3b114db1a7d7502482dd10c15cb9cac4f7e626d",
+  "dataset_readme_source_commit": "4393a197fb08e7c593e9f55751cdfa7fb41fb7d6"
 }

@@ -33,33 +33,33 @@ $$
 <!--
 ### Velodyne LiDAR: ATE position [m]
 
-[![Velodyne LiDAR ATE table in robotics paper style](../figures/velodyne_ate_robotics.png)](../figures/velodyne_ate_robotics.pdf)
+[![Velodyne LiDAR ATE table in robotics paper style](../../assets/benchmarks/velodyne_ate_robotics.png)](../../assets/benchmarks/velodyne_ate_robotics.pdf)
 
-[PDF](../figures/velodyne_ate_robotics.pdf) · [LaTeX source](velodyne_ate_robotics.tex)
+[PDF](../../assets/benchmarks/velodyne_ate_robotics.pdf) · [LaTeX source](velodyne_ate_robotics.tex)
 
 ### Velodyne LiDAR: ATE and RTE layout
 
 Only ATE position values are measured results; `00.000` denotes a placeholder for the other errors.
 
-[![Velodyne LiDAR table with grouped scene headers and four error columns per scene](../figures/velodyne_ate_rte_grouped.png)](../figures/velodyne_ate_rte_grouped.pdf)
+[![Velodyne LiDAR table with grouped scene headers and four error columns per scene](../../assets/benchmarks/velodyne_ate_rte_grouped.png)](../../assets/benchmarks/velodyne_ate_rte_grouped.pdf)
 
-[PDF](../figures/velodyne_ate_rte_grouped.pdf) · [LaTeX source](velodyne_ate_rte_grouped.tex)
+[PDF](../../assets/benchmarks/velodyne_ate_rte_grouped.pdf) · [LaTeX source](velodyne_ate_rte_grouped.tex)
 
 ### Velodyne LiDAR: ATE
 
 Rotation values use `00.000` placeholders.
 
-[![Velodyne LiDAR ATE table with position and rotation columns per scene](../figures/velodyne_ate.png)](../figures/velodyne_ate.pdf)
+[![Velodyne LiDAR ATE table with position and rotation columns per scene](../../assets/benchmarks/velodyne_ate.png)](../../assets/benchmarks/velodyne_ate.pdf)
 
-[PDF](../figures/velodyne_ate.pdf) · [LaTeX source](velodyne_ate.tex)
+[PDF](../../assets/benchmarks/velodyne_ate.pdf) · [LaTeX source](velodyne_ate.tex)
 
 ### Velodyne LiDAR: RPE
 
 All values use `00.000` placeholders.
 
-[![Velodyne LiDAR RPE table with translation and rotation columns per scene](../figures/velodyne_rpe.png)](../figures/velodyne_rpe.pdf)
+[![Velodyne LiDAR RPE table with translation and rotation columns per scene](../../assets/benchmarks/velodyne_rpe.png)](../../assets/benchmarks/velodyne_rpe.pdf)
 
-[PDF](../figures/velodyne_rpe.pdf) · [LaTeX source](velodyne_rpe.tex)
+[PDF](../../assets/benchmarks/velodyne_rpe.pdf) · [LaTeX source](velodyne_rpe.tex)
 -->
 
 ## Livox LiDAR
@@ -117,4 +117,4 @@ $$
 
 ## LIO-SAM on `berlin_00`: With and Without GPS Integration
 
-![slam_berlin_00](../figures/slam_berlin_00_gif.gif)
+![slam_berlin_00](../../assets/benchmarks/slam_berlin_00.webp)

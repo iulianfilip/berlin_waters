@@ -398,6 +398,7 @@ h2 {
 }
 
 .table-scroll {
+  position:relative;
   overflow-x:auto;
   border:1px solid var(--line);
   border-radius:5px;
@@ -754,12 +755,12 @@ h2 {
 }
 
 @media (max-width:560px) {
-  .scene-table td:nth-last-child(-n+2),
-  .scene-table thead th:nth-last-child(-n+2) { display:none; }
+  .scene-table td:nth-child(n+3),
+  .scene-table thead th:nth-child(n+3) { display:none; }
   .scene-table tbody th { width:108px; }
 }
 
-/* Personal public trial notice. */
+/* Website status. */
 .trial-notice {
   background:#fff7df;
   border-bottom:1px solid #e8d69d;
@@ -768,4 +769,64 @@ h2 {
   text-align:center;
 }
 .trial-notice strong { font-size:16px; }
-.trial-notice p { margin-top:2px; font-size:14px; }
+
+
+/* Dataset details and benchmark pages. */
+.hardware-layout { max-width:960px; margin:38px auto 0; }
+.hardware-layout a { display:block; }
+.sensor-details { margin-top:30px; font-size:14px; }
+.sensor-details summary { cursor:pointer; color:var(--blue); font-weight:600; padding:10px 0; }
+.sensor-table { width:100%; border-collapse:collapse; font-size:13px; text-align:left; }
+.sensor-table th,.sensor-table td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.sensor-table thead { background:#fff; }
+.sensor-table code { overflow-wrap:anywhere; }
+.scene-table { font-size:14px; }
+.scene-table th,.scene-table td { padding:12px; }
+.scene-table td:nth-child(n+3) { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.benchmark-links { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.benchmark-links>a { padding:26px; border:1px solid var(--line); border-radius:6px; background:white; text-decoration:none; color:var(--ink); }
+.benchmark-links>a:hover { border-color:var(--blue); }
+.benchmark-links h3 { font-size:23px; margin-bottom:12px; }
+.benchmark-links p { font-size:15px; color:var(--muted); margin-bottom:20px; }
+.benchmark-links span { font-size:14px; font-weight:600; color:var(--blue); }
+.about-copy p { margin-top:18px; color:var(--muted); }
+.about-copy h2 { font-size:28px; }
+.benchmark-intro { padding-top:60px; padding-bottom:5px; text-align:center; }
+.benchmark-intro h1 { font-size:clamp(42px,6vw,64px); }
+.benchmark-block { margin-top:35px; }
+.benchmark-block h3 { font-size:24px; margin-bottom:14px; }
+.benchmark-block>p { color:var(--muted); font-size:16px; margin-bottom:16px; }
+.benchmark-table { width:100%; border-collapse:collapse; font-size:14px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.benchmark-table caption { padding:12px 16px; text-align:left; color:var(--muted); background:#fff; font-size:13px; }
+.benchmark-table th,.benchmark-table td { padding:11px 14px; border-top:1px solid var(--line); white-space:nowrap; text-align:right; }
+.benchmark-table thead { background:var(--soft); }
+.benchmark-table thead th { font-weight:600; }
+.benchmark-table th[scope="row"] { text-align:left; font-weight:500; }
+.benchmark-table a { text-decoration:none; }
+.benchmark-table a:hover { text-decoration:underline; }
+.benchmark-table .method-group { text-align:left; color:var(--muted); font-size:12px; }
+.benchmark-table thead th:first-child,.slam-table thead th:nth-child(2) { text-align:left; }
+.gnss-table thead th { text-align:center; }
+.gnss-table .median { font-weight:700; border-top:2px solid var(--line); }
+.gnss-table .median th { font-weight:700; }
+.best { color:#2da44e; font-weight:700; }
+.second { color:#218bff; font-weight:600; }
+.rank-key { display:flex; gap:20px; font-size:14px; }
+.result-figure { margin-top:20px; }
+.result-figure img { width:100%; border:1px solid var(--line); border-radius:5px; background:#fff; }
+.trajectory-figure { max-width:760px; margin-inline:auto; }
+.nav-links a[aria-current="page"] { color:var(--blue); }
+@media(max-width:760px) {
+  .benchmark-links { grid-template-columns:1fr; gap:16px; }
+  .benchmark-links>a { padding:22px; }
+  .benchmark-table { font-size:13px; }
+  .benchmark-table th,.benchmark-table td { padding:9px 12px; }
+}
+@media(max-width:560px) {
+  :root { scroll-padding-top:125px; }
+  .nav-links { gap:10px 16px; justify-content:center; flex-wrap:wrap; font-size:13px; }
+  .hardware-layout { margin-top:28px; }
+  .sensor-table { min-width:640px; }
+  .benchmark-intro { padding-top:36px; }
+  .benchmark-block h3 { font-size:22px; }
+}
