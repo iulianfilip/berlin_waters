@@ -281,12 +281,6 @@ h2 {
   font-size:17px;
 }
 
-.sensor-layout {
-  display:grid;
-  grid-template-columns:1.25fr 1fr;
-  gap:44px;
-  align-items:center;
-}
 
 .hardware img {
   border:1px solid var(--line);
@@ -299,33 +293,6 @@ h2 {
   text-align:left;
 }
 
-.sensor-list>div {
-  display:grid;
-  grid-template-columns:118px 1fr;
-  gap:16px;
-  padding:16px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.sensor-list>div:first-child {
-  padding-top:0;
-}
-
-.sensor-list dt {
-  font-size:15px;
-  font-weight:650;
-}
-
-.sensor-list dd {
-  margin:0;
-  font-size:16px;
-  line-height:1.5;
-}
-
-.sensor-list dd span {
-  font-size:14px;
-  color:var(--muted);
-}
 
 .small-note {
   font-size:14px;
@@ -450,38 +417,6 @@ h2 {
   text-align:right;
 }
 
-.scene-table tbody tr.selected {
-  background:#eef6f9;
-}
-
-.scene-select {
-  background:transparent;
-  border:0;
-  padding:7px 0;
-  color:var(--blue);
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-  font-size:15px;
-  min-height:40px;
-  text-align:left;
-}
-
-.scene-select:hover {
-  text-decoration:underline;
-  text-underline-offset:4px;
-}
-
-.scene-select[aria-pressed=true] {
-  font-weight:750;
-}
-
-.scene-select[aria-pressed=true]::after {
-  content:"Selected";
-  display:block;
-  font:12px "Segoe UI",Arial,sans-serif;
-  color:var(--muted);
-  letter-spacing:.03em;
-  margin-top:1px;
-}
 
 .access-layout {
   display:grid;
@@ -588,17 +523,12 @@ h2 {
   .intro {
     font-size:17px;
   }
-  .sensor-layout {
-    grid-template-columns:1fr;
-    gap:28px;
-  }
+
   .hardware {
     max-width:620px;
     margin:auto;
   }
-  .sensor-list>div {
-    grid-template-columns:140px 1fr;
-  }
+
   .section {
     padding-top:48px;
     padding-bottom:48px;
@@ -694,16 +624,8 @@ h2 {
   .section-heading>p:last-child {
     font-size:16px;
   }
-  .sensor-list>div {
-    grid-template-columns:110px 1fr;
-    gap:12px;
-  }
-  .sensor-list dd {
-    font-size:15px;
-  }
-  .sensor-list dt {
-    font-size:14px;
-  }
+
+
   .scene-heading {
     gap:12px;
     flex-wrap:wrap;
@@ -772,10 +694,7 @@ h2 {
 
 
 /* Dataset details and benchmark pages. */
-.hardware-layout { max-width:960px; margin:38px auto 0; }
-.hardware-layout a { display:block; }
 .sensor-details { margin-top:30px; font-size:14px; }
-.sensor-details summary { cursor:pointer; color:var(--blue); font-weight:600; padding:10px 0; }
 .sensor-table { width:100%; border-collapse:collapse; font-size:13px; text-align:left; }
 .sensor-table th,.sensor-table td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
 .sensor-table thead { background:#fff; }
@@ -825,8 +744,35 @@ h2 {
 @media(max-width:560px) {
   :root { scroll-padding-top:125px; }
   .nav-links { gap:10px 16px; justify-content:center; flex-wrap:wrap; font-size:13px; }
-  .hardware-layout { margin-top:28px; }
   .sensor-table { min-width:640px; }
   .benchmark-intro { padding-top:36px; }
   .benchmark-block h3 { font-size:22px; }
+}
+
+/* All sensor and scene content remains visible in the document. */
+.sensor-details { margin-top:0; }
+.sensor-details h3 { font-size:22px; margin-bottom:18px; }
+.hardware-gallery {
+  display:grid;
+  grid-template-columns:1.66852fr 1.59433fr;
+  align-items:start;
+  gap:24px;
+  margin-top:30px;
+}
+.hardware-gallery .hardware { min-width:0; max-width:none; margin:0; }
+.hardware-gallery figcaption { margin-top:10px; }
+.scene-gallery { margin-top:36px; }
+.scene-gallery .scene-view { margin-bottom:0; border-bottom:0; padding:30px 0; }
+.scene-gallery .scene-view:last-child { padding-bottom:0; }
+.scene-link {
+  display:inline-block;
+  padding:7px 0;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:15px;
+  text-decoration:none;
+}
+.scene-link:hover { text-decoration:underline; }
+@media(max-width:760px) {
+  .hardware-gallery { grid-template-columns:1fr; gap:24px; }
+  .hardware-gallery img { aspect-ratio:1500 / 899; object-fit:contain; }
 }

@@ -10,7 +10,7 @@ From the repository root:
 python3 -m http.server 8000 --directory docs
 ```
 
-Open <http://localhost:8000>. Scene camera previews loop automatically.
+Open <http://localhost:8000>. All eight scene maps and looping camera previews are visible on the page. The sensor table is always expanded above the two AURORA figures.
 
 ## Publishing
 
@@ -21,7 +21,6 @@ GitHub Pages is configured to deploy `main` → `/docs`. Pushing to `main` updat
 - `index.html`: dataset overview, both AURORA figures, sensors and topics, eight scenes, benchmark links, access, and license.
 - `benchmarks.html`: SLAM tables, segmentation figures and training settings, and GNSS tables.
 - `benchmarks/sources/`: original benchmark Markdown and LaTeX sources. Historical commented table experiments remain archived, not displayed as measured results.
-- `script.js`: scene selection and continuously looping previews.
 - `style.css`: responsive layout.
 - `assets/`: local media; `provenance.json` records source paths and hashes.
 
