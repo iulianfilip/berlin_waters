@@ -776,3 +776,60 @@ h2 {
   .hardware-gallery { grid-template-columns:1fr; gap:24px; }
   .hardware-gallery img { aspect-ratio:1500 / 899; object-fit:contain; }
 }
+
+/* Dataset hero and resource links, following the GEODE header style. */
+.hero .subtitle {
+  max-width:920px;
+  margin:16px auto 0;
+  font-size:clamp(1.5rem,2.7vw,2rem);
+  font-weight:550;
+  line-height:1.35;
+  text-wrap:balance;
+}
+.hero .intro {
+  max-width:790px;
+  margin-top:22px;
+  font-size:1.0625rem;
+}
+.resource-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+}
+.resource-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  padding:9px 20px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:#363636;
+  color:#fff;
+  font-size:1rem;
+  font-weight:550;
+  line-height:1.5;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background .15s;
+}
+.resource-link:hover {
+  background:#242424;
+  color:#fff;
+  text-decoration:none;
+}
+.resource-icon {
+  display:block;
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+@media(max-width:560px) {
+  .hero .subtitle { margin-top:14px; }
+  .hero .intro { margin-top:18px; font-size:1rem; }
+  .resource-links { gap:9px; margin-top:24px; }
+  .resource-link { padding:9px 16px; font-size:.9375rem; }
+}
