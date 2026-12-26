@@ -705,7 +705,7 @@ h2 {
 .benchmark-links { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .benchmark-links>a { padding:26px; border:1px solid var(--line); border-radius:6px; background:white; text-decoration:none; color:var(--ink); }
 .benchmark-links>a:hover { border-color:var(--blue); }
-.benchmark-links h3 { font-size:23px; margin-bottom:12px; }
+.benchmark-links h3 { font-size:23px; margin:0; }
 .benchmark-links p { font-size:15px; color:var(--muted); margin-bottom:20px; }
 .benchmark-links span { font-size:14px; font-weight:600; color:var(--blue); }
 .about-copy p { margin-top:18px; color:var(--muted); }
@@ -750,14 +750,14 @@ h2 {
 }
 
 /* All sensor and scene content remains visible in the document. */
-.sensor-details { margin-top:0; }
+.sensor-details { margin-top:30px; }
 .sensor-details h3 { font-size:22px; margin-bottom:18px; }
 .hardware-gallery {
   display:grid;
   grid-template-columns:1.66852fr 1.59433fr;
   align-items:start;
   gap:24px;
-  margin-top:30px;
+  margin-top:0;
 }
 .hardware-gallery .hardware { min-width:0; max-width:none; margin:0; }
 .hardware-gallery figcaption { margin-top:10px; }

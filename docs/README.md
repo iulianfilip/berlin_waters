@@ -10,7 +10,7 @@ From the repository root:
 python3 -m http.server 8000 --directory docs
 ```
 
-Open <http://localhost:8000>. All eight scene maps and looping camera previews are visible on the page. The sensor table is always expanded above the two AURORA figures.
+Open <http://localhost:8000>. All eight scene maps and looping camera previews are visible on the page. The two AURORA figures appear above the expanded sensor table.
 
 ## Publishing
 
