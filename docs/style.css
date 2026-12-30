@@ -309,7 +309,6 @@ h2 {
 .calibration-note {
   margin-top:27px;
   padding-top:24px;
-  border-top:1px solid var(--line);
   font-size:15px;
   color:var(--muted);
 }
