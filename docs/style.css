@@ -714,8 +714,8 @@ h2 {
 .scene-table { font-size:14px; }
 .scene-table th,.scene-table td { padding:12px; }
 .scene-table td:nth-child(n+3) { white-space:nowrap; font-variant-numeric:tabular-nums; }
-.benchmark-links { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-.benchmark-links>a { padding:26px; border:1px solid var(--line); border-radius:6px; background:white; text-decoration:none; color:var(--ink); }
+.benchmark-links { display:grid; grid-template-columns:repeat(3,1fr); width:max-content; max-width:100%; margin-inline:auto; gap:24px; }
+.benchmark-links>a { padding:26px; border:1px solid var(--line); border-radius:6px; background:white; text-decoration:none; color:var(--ink); text-align:center; }
 .benchmark-links>a:hover { border-color:var(--blue); }
 .benchmark-links h3 { font-size:23px; margin:0; }
 .benchmark-links p { font-size:15px; color:var(--muted); margin-bottom:20px; }
@@ -853,3 +853,26 @@ h2 {
 #scenes.section { padding-top:32px; }
 #sensors .section-heading,
 #scenes .section-heading { margin-bottom:24px; }
+
+/* Compact resources, citation, and footer. */
+#access.section,
+#citation.section,
+#about.section { padding-top:32px; padding-bottom:32px; }
+#access .access-layout { column-gap:40px; row-gap:24px; }
+#access h2 { margin-bottom:12px; }
+#access .actions { margin-top:16px; }
+#access .resource-list>div+div { margin-top:12px; padding-top:12px; }
+.citation-copy h2 { font-size:28px; margin-bottom:12px; }
+.citation-status { color:var(--muted); font-size:13px; margin-bottom:12px; }
+.citation-bibtex {
+  margin:0;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:var(--soft);
+  font-size:13px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.footer.wrap { padding-top:24px; padding-bottom:24px; gap:16px; }
