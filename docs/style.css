@@ -91,7 +91,7 @@ h1,h2,h3 {
   letter-spacing:-.04em;
   font-weight:700;
   text-decoration:none;
-  color:var(--ink);
+  color:var(--blue);
   white-space:nowrap;
 }
 
