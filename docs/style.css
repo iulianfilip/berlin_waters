@@ -225,8 +225,13 @@ figcaption {
   border-left:1px solid var(--line);
 }
 
+.statistics div {
+  min-width:0;
+  padding-inline:12px;
+}
+
 .statistics dt {
-  font-size:30px;
+  font-size:19px;
   font-weight:650;
   letter-spacing:-.04em;
   line-height:1.3;
@@ -609,8 +614,15 @@ h2 {
   .statistics div:nth-child(3) {
     border-left:0;
   }
+  .statistics div {
+    padding-inline:8px;
+  }
   .statistics dt {
-    font-size:27px;
+    font-size:16px;
+    min-height:2.6em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
   .statistics dd {
     font-size:13px;
@@ -699,6 +711,7 @@ h2 {
 .sensor-table th,.sensor-table td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
 .sensor-table thead { background:#fff; }
 .sensor-table code { overflow-wrap:anywhere; }
+.availability-note { color:var(--blue); white-space:nowrap; }
 .scene-table { font-size:14px; }
 .scene-table th,.scene-table td { padding:12px; }
 .scene-table td:nth-child(n+3) { white-space:nowrap; font-variant-numeric:tabular-nums; }
