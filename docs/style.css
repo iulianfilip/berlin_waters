@@ -846,3 +846,11 @@ h2 {
   .resource-links { gap:9px; margin-top:24px; }
   .resource-link { padding:9px 16px; font-size:.9375rem; }
 }
+
+/* Compact spacing between the overview, vessel, and scene sections. */
+#overview.hero { padding-bottom:32px; }
+#overview .statistics { margin-bottom:0; }
+#sensors.section { padding-top:32px; padding-bottom:32px; }
+#scenes.section { padding-top:32px; }
+#sensors .section-heading,
+#scenes .section-heading { margin-bottom:24px; }
