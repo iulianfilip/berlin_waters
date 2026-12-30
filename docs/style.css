@@ -849,19 +849,16 @@ h2 {
 /* Compact spacing between the overview, vessel, and scene sections. */
 #overview.hero { padding-bottom:32px; }
 #overview .statistics { margin-bottom:0; }
-#sensors.section { padding-top:32px; padding-bottom:32px; }
+#sensors.section,
+#benchmarks.section { padding-top:32px; padding-bottom:32px; }
 #scenes.section { padding-top:32px; }
 #sensors .section-heading,
-#scenes .section-heading { margin-bottom:24px; }
+#scenes .section-heading,
+#benchmarks .section-heading { margin-bottom:24px; }
 
-/* Compact resources, citation, and footer. */
-#access.section,
+/* Compact citation and footer. */
 #citation.section,
 #about.section { padding-top:32px; padding-bottom:32px; }
-#access .access-layout { column-gap:40px; row-gap:24px; }
-#access h2 { margin-bottom:12px; }
-#access .actions { margin-top:16px; }
-#access .resource-list>div+div { margin-top:12px; padding-top:12px; }
 .citation-copy h2 { font-size:28px; margin-bottom:12px; }
 .citation-status { color:var(--muted); font-size:13px; margin-bottom:12px; }
 .citation-bibtex {
@@ -875,4 +872,8 @@ h2 {
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
-.footer.wrap { padding-top:24px; padding-bottom:24px; gap:16px; }
+.footer.wrap { padding-top:24px; padding-bottom:24px; gap:16px; align-items:flex-end; }
+.resource-link[aria-disabled="true"] { cursor:default; }
+@media(max-width:560px) {
+  .footer.wrap { align-items:stretch; }
+}
